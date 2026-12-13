@@ -1,13 +1,13 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.4.0, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.5.0, interface bilingue FR / EN, mobile et ordinateur.
 
-## 29 modules
-- **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext.
+## 34 outils
+- **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
 - **Éthique et intégrité :** Éthico, CRediTool, IntégriScience, PreRegLab.
-- **Méthodes :** ExperimentLab, StatCompass, ProtoCheck, ChronoLab, PowerLab, DataLab, LabJournal.
-- **Organisation et transmission :** ThèseMap, PeerReviewLab, OpenScienceCheck, PosterLab, PhDPass, ScienceBridge, LabHandOver, BiblioLab, ArticleLab, DefenseLab, TeachLab.
+- **Méthodes :** ExperimentLab, StatCompass, ProtoCheck, ChronoLab, PowerLab, DataLab, LabJournal, Dilution Calculator, MetaData.
+- **Organisation et transmission :** ThèseMap, PeerReviewLab, OpenScienceCheck, PosterLab, PhDPass, ScienceBridge, LabHandOver, BiblioLab, ArticleLab, DefenseLab, TeachLab, CostLab.
 
 ## Démarrage
 Application statique sans dépendances. Dans la racine du dépôt, exécuter `python -m http.server 8000`, puis ouvrir http://localhost:8000. Pour GitHub Pages, publier la racine de la branche main.
@@ -79,3 +79,18 @@ Les fiches sensibles et audits sont en mémoire de session avec export explicite
 Dix nouveaux modules, tous bilingues, complètent les 19 outils existants : BiblioLab (import CSL JSON/RIS, bibliothèque et matrice), PowerLab (puissance t non centrale, effectifs, attrition), PreRegLab (projet et instantanés locaux), DataLab (CSV/TSV, transformations explicites, format long), ThèsePilot (jalons, Gantt, dépendances), LabJournal (carnet et historique local), ArticleLab (IMRaD, rédaction et préparation de soumission), DefenseLab (plan, chronomètre, questions), TeachLab (heures, coefficients, préparation pédagogique), PhDNext (candidatures et compétences). Les nouveaux espaces sont définis dans suite.js. Les documents avancés secondaires restent en mémoire et sont exportables; les registres et documents principaux explicitement enregistrés sont stockés localement. DataLab et les répétitions de soutenance ne persistent pas. Les calculs de puissance ne s’appliquent qu’aux tests t spécifiés; les plans complexes exigent une méthode dédiée. Aucun dépôt, envoi ou synchronisation externe automatique.
 
 Tests : `node tests/advanced.test.js`, `node tests/render.test.js`.
+
+
+## V0.5 — applications intégrées
+
+Cinq applications autonomes sont embarquées dans Commons, sans modification de leur dépôt source. La copie de chaque application conserve sa logique et ses fonctions d'origine, est accessible dans le shell Commons ou en plein écran, et reçoit les préférences communes. Les réglages et données de chaque copie sont isolés sous `phdc.integrated.<id>.` : aucun transfert automatique des données des applications autonomes. Import/export individuel conservé ; sauvegarde, restauration et effacement des copies dans Données & confidentialité. Les services workers des copies disposent de caches et périmètres séparés. Les bibliothèques externes historiques de MetaData sont toujours chargées du CDN (le contenu des fichiers reste traité localement).
+
+| Application | Dépôt source | Version d'origine intégrée |
+| --- | --- | --- |
+| Dilution Calculator | [Dilution-Calculator](https://github.com/lucper01/Dilution-Calculator) | cf818ee76c0000eddab84fc385266521d214957c |
+| GantThesis | [GantThesis](https://github.com/lucper01/GantThesis) | 10ccbb9cd5c7e01a8286ec59ed698039f882ac87 |
+| CostLab | [CostLab](https://github.com/lucper01/CostLab) | 16bd5ddf74b19d83cadb3ab89d4c361bf78e4916 |
+| MetaData | [MetaData](https://github.com/lucper01/MetaData) | 734df1f75f014163b898336723ad50ba6a83b8f7 |
+| DelayCalculator | [DelayCalculator](https://github.com/lucper01/DelayCalculator) | e34518f1fcf1fc38deaa47a5f780ce1d58a46f1a |
+
+Les modules natifs existants (ThèsePilot, etc.) restent disponibles indépendamment de ces cinq espaces complets. La copie intégrée de DelayCalculator utilise le point d'entrée index.html du dépôt source ; les fichiers app.js/app.css historiques restent présents mais ne sont pas chargés par ce point d'entrée. Les sélecteurs de préférences originaux restent accessibles dans les applications pour les réglages spécifiques ; le menu Commons permet d'appliquer les préférences communes.

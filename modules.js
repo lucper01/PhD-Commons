@@ -1,7 +1,7 @@
 'use strict';
 const label=(fr,en)=>L(fr,en);
 const W=()=>$('#work');
-const show=h=>W().innerHTML=h;
+const show=h=>{W().innerHTML=h;if(typeof refreshAdvanced==='function')queueMicrotask(()=>refreshAdvanced(current))};
 const on=(selector,ev,fn)=>W().querySelector(selector)?.addEventListener(ev,fn);
 const each=(selector,ev,fn)=>W().querySelectorAll(selector).forEach(el=>el.addEventListener(ev,fn));
 const submit=(selector,fn)=>on(selector,'submit',e=>{e.preventDefault();fn(formData(e.currentTarget),e.currentTarget)});

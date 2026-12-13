@@ -84,3 +84,57 @@ html[data-commons=gant] :is(.chart,#chart){border-color:var(--pc-line)!important
 html[data-commons=delay] :is(.summary-card,.metric,.big-metric){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border-color:var(--pc-line)!important}
 html[data-commons=delay] .hero .summary-card{background:var(--pc-surface)!important;color:var(--pc-ink)!important}
 @media(max-width:720px){html[data-commons] :is(.card,.panel,.project,.study-card,.activity-card){border-radius:9px!important}html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead){border-radius:12px!important}html[data-commons] :is(.toolbar,.workflow-toolbar,.controlbar){max-width:100%}}
+
+/* V0.5.2 mode-specific accents, computed against both surface and tinted backgrounds. */
+html[data-commons="dilution"]{--pc-light-accent:#156e6c;--pc-dark-accent:#78b2b1;--pc-light-tint:#d9efed;--pc-dark-tint:#213349}
+html[data-commons="gant"]{--pc-light-accent:#6553a2;--pc-dark-accent:#aca2cd;--pc-light-tint:#eee8fa;--pc-dark-tint:#2e2d50}
+html[data-commons="cost"]{--pc-light-accent:#8c5d1f;--pc-dark-accent:#c0a47e;--pc-light-tint:#faf0d8;--pc-dark-tint:#35303b}
+html[data-commons="metadata"]{--pc-light-accent:#405e94;--pc-dark-accent:#98a8c5;--pc-light-tint:#e4eafb;--pc-dark-tint:#282f4d}
+html[data-commons="delay"]{--pc-light-accent:#96485d;--pc-dark-accent:#c99ba7;--pc-light-tint:#f7e3eb;--pc-dark-tint:#372c45}
+html[data-commons][data-commons-theme=light]{--pc-accent:var(--pc-light-accent);--pc-tint:var(--pc-light-tint);--pc-on-accent:#fff;--pc-danger:#a93240;--pc-focus:#986000;--pc-side-muted:#c0c6de}
+html[data-commons][data-commons-theme=dark]{--pc-accent:var(--pc-dark-accent);--pc-tint:var(--pc-dark-tint);--pc-on-accent:#171a2d;--pc-danger:#ffabb2;--pc-focus:#f6cf88;--pc-side-muted:#c0c6de}
+html[data-commons].commons-contrast[data-commons-theme=light]{--pc-accent:#242477;--pc-on-accent:#fff;--pc-tint:#fff;--pc-danger:#870014;--pc-focus:#000}
+html[data-commons].commons-contrast[data-commons-theme=dark]{--pc-accent:#c6d1ff;--pc-on-accent:#000;--pc-tint:#000;--pc-danger:#ffb1b8;--pc-focus:#fff}
+html[data-commons] :is(button,a,input,select,textarea):focus-visible{outline-color:var(--pc-focus)!important}
+html[data-commons] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:var(--pc-on-accent)!important;background:var(--pc-accent)!important;border-color:var(--pc-accent)!important}
+html[data-commons] :is(.btn.danger,.button.danger,.mobile-sheet-action--danger){color:var(--pc-danger)!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand-copy strong,.brand strong,.brand-copy span,.brand small,.side-footer small,.sidebar-footer strong,.sidebar-footer span,.sidebar-footer small){color:var(--pc-sideink)!important;text-shadow:none!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand-copy span,.brand small,.side-footer small,.sidebar-footer small){color:var(--pc-side-muted)!important}
+html[data-commons] :is(.sidebar .brand-mark,.sidebar .brandmark,.portfolio-nav__brand-mark,.user-badge){color:var(--pc-on-accent)!important;background:var(--pc-accent)!important;box-shadow:none!important}
+html[data-commons] :is(.topbar,.top-title) :is(strong,span){color:var(--pc-ink)!important}
+html[data-commons] .top-title span{color:var(--pc-muted)!important}
+html[data-commons] :is(.section-head,.section-title,.pagehead:not(#page-dashboard>.pagehead)) :is(h1,h2,h3){color:var(--pc-ink)!important}
+html[data-commons] :is(.form-section__title,.format-shortcuts-block__head,.field label,.form-section label,.field-label,.panel label,.config-card label,.config-card .form-label){color:var(--pc-ink)!important}
+html[data-commons] :is(.summary-card,.metric,.big-metric,.metric-card) :is(span,small){color:var(--pc-muted)!important}
+html[data-commons] :is(.toast,#toast){color:#fff!important;background:var(--pc-sidebar)!important;border:1px solid #ffffff50!important;box-shadow:none!important}
+html[data-commons] :is(.badge,.pill,.format-tag){color:var(--pc-ink)!important;background:var(--pc-tint)!important;border:1px solid var(--pc-line)!important}
+html[data-commons] input[type=checkbox],html[data-commons] input[type=radio],html[data-commons] input[type=range]{accent-color:var(--pc-accent)}
+/* Dilution: ensure the dark body aliases represent foregrounds, not header backgrounds. */
+html[data-commons=dilution][data-commons-theme=dark] body{--green-950:var(--pc-ink);--green-900:var(--pc-ink);--green-800:var(--pc-accent);--green-700:var(--pc-accent);--green-600:var(--pc-accent);--green-300:var(--pc-accent);--green-200:var(--pc-tint);--green-100:var(--pc-tint);--green-050:var(--pc-paper)}
+html[data-commons=dilution] :is(.portfolio-nav,.portfolio-nav__main,.portfolio-nav__links,.section-menu){background:var(--pc-sidebar)!important;color:var(--pc-sideink)!important;border-color:var(--pc-line)!important}
+html[data-commons=dilution] :is(.portfolio-nav__link,.portfolio-nav__link span,.portfolio-nav__number,.portfolio-nav__main a){color:var(--pc-sideink)!important;background:transparent!important}
+html[data-commons=dilution] :is(.portfolio-nav__link.is-active,.portfolio-nav__main a.is-active){background:#ffffff18!important;color:#fff!important;box-shadow:inset 3px 0 #f6cf88!important}
+html[data-commons=dilution] :is(.portfolio-nav__link.is-active span,.portfolio-nav__main a.is-active span){color:#fff!important}
+html[data-commons=dilution] :is(.portfolio-nav,.hero){--green-950:var(--pc-sidebar);--green-900:var(--pc-sideink);--green-100:var(--pc-sideink);--white:#fff}
+html[data-commons=dilution] :is(.form-section__title,.format-shortcuts-block__head,.format-shortcuts-block__head span,.config-card label,.config-card label span,.summary-main__label,.summary-side__label){color:var(--pc-ink)!important}
+html[data-commons=dilution] :is(.compatibility--danger,.error-card){color:var(--pc-danger)!important;background:color-mix(in srgb,var(--pc-danger) 10%,var(--pc-surface))!important}
+html[data-commons=dilution] :is(.normalized-preview,.optional-fields,.composition-card,.trace-summary__item){background:var(--pc-surface)!important;color:var(--pc-ink)!important}
+html[data-commons=dilution] :is(.mobile-section-current__number,.mobile-section-current__chevron){color:var(--pc-on-accent)!important;background:var(--pc-accent)!important;border-color:var(--pc-accent)!important}
+/* MetaData: remove remnants of the former terminal palette and monospace component chrome. */
+html[data-commons=metadata] :is(h1,h2,h3,.brand-copy strong,.top-title strong,.dropzone strong,.preview-empty strong,.section-head h2){font-family:var(--pc-font)!important;color:var(--pc-ink)!important;text-shadow:none!important}
+html[data-commons=metadata] .section-head h2::before{color:var(--pc-accent)!important}
+html[data-commons=metadata] :is(.nav-icon,.nav-btn.active .nav-icon){background:#ffffff14!important;color:var(--pc-sideink)!important;border:1px solid #ffffff32!important}
+html[data-commons=metadata] :is(.user-card,.local-card){background:#ffffff0b!important;color:var(--pc-sideink)!important;border-color:#ffffff30!important}
+html[data-commons=metadata] :is(.user-card strong,.user-card span,.local-card strong,.local-card span,.brand-copy strong,.brand-copy span){color:var(--pc-sideink)!important}
+html[data-commons=metadata] .hero{background:transparent!important;border:none!important}
+html[data-commons=metadata] .hero-card :is(h1,h2,.eyebrow,.lead,p){color:var(--pc-sideink)!important}
+html[data-commons=metadata] .hero-card::before{content:none!important}
+html[data-commons=metadata] .hero-card .badge{background:#ffffff14!important;color:var(--pc-sideink)!important;border-color:#ffffff24!important}
+html[data-commons=metadata] .drop-icon{color:var(--pc-accent)!important;background:var(--pc-surface)!important;border:1px solid var(--pc-line)!important}
+html[data-commons=metadata] :is(.top-title strong,.top-title span){color:var(--pc-ink)!important}
+html[data-commons=metadata] .top-title span{color:var(--pc-muted)!important}
+html[data-commons=metadata] .dropzone strong{color:var(--pc-ink)!important}
+html[data-commons=metadata] :is(.hero-card,.dropzone,.section-head,.topbar) :is(strong,span,p){text-shadow:none!important}
+html[data-commons=delay] .hero .summary-card span{color:var(--pc-muted)!important}
+html[data-commons=gant] :is(.metrics span,#heroMetrics span){color:var(--pc-sideink)!important;background:#ffffff0b!important;border-color:#ffffff26!important}
+html[data-commons=gant] :is(.panel .metrics span,.panel #heroMetrics span){color:var(--pc-ink)!important;background:var(--pc-tint)!important;border-color:var(--pc-line)!important}

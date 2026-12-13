@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.5.1, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.5.2, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -101,3 +101,8 @@ Les modules natifs existants (ThèsePilot, etc.) restent disponibles indépendam
 PhD Commons est installable en PWA sur mobile et ordinateur via le menu Installer et les mécanismes natifs de Chrome, Edge et Safari. Le manifeste comprend des icônes PNG et maskable, des raccourcis et un périmètre propre à PhD Commons. Les ressources statiques des outils natifs et intégrés sont précachées lors du premier chargement connecté ; les bibliothèques MetaData distantes sont mises en cache si disponibles. Le service worker conserve uniquement les caches de Commons, sans toucher aux applications autonomes. Aucun service worker ne transmet les données de travail.
 
 Les copies intégrées utilisent la DA Commons (navigation, cartes, formulaires, tableaux, dialogues, typographie, boutons et états clairs/sombres). Les sélecteurs de langue internes sont masqués et désactivés ; la langue est pilotée par le menu global. Le mode plein écran conserve le menu Commons. GantThesis commence avec un planning vide ; le modèle doctoral d'exemple n'est généré que sur demande. Les plannings existants non modifiés par cette option sont conservés.
+
+
+## V0.5.2 — audit ergonomique des couleurs
+
+Les 34 outils et les cinq interfaces embarquées utilisent des accents distincts en mode clair et sombre, calculés pour un contraste minimal de 5:1 sur les surfaces de référence (objectif texte courant 4,5:1). Un test automatisé contrôle les 240 combinaisons de texte/fond de référence. Les boutons sélectionnés adaptent leur premier plan au fond, le changement de thème ne conserve plus un fond clair précédent, et les couleurs d'alerte, de focus, de favoris et de navigation suivent les modes. Les principaux écarts observés sur les cinq copies ont été corrigés : navigation Dilution, titres et icônes de MetaData, cartes et légendes de DelayCalculator, textes et indicateurs de GantThesis et CostLab. Les couleurs de données et de graphiques scientifiques ne sont pas modifiées par cette normalisation. Ce contrôle des palettes et un audit visuel ne constituent pas une certification d'accessibilité exhaustive.

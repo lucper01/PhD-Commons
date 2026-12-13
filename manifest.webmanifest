@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "PhD Commons",
+  "short_name": "PhD Commons",
+  "description": "Un espace commun pour vivre, pratiquer et transmettre la recherche.",
+  "lang": "fr",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f7f7fb",
+  "theme_color": "#25284a",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Accueil","short_name":"Accueil","url":"./#home","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},
+    {"name":"GantThesis","short_name":"GantThesis","url":"./#gant","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]},
+    {"name":"Dilution Calculator","short_name":"Dilution","url":"./#dilution","icons":[{"src":"icons/icon-192.png","sizes":"192x192"}]}
+  ]
+}

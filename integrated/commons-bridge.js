@@ -21,7 +21,7 @@
   function apply(value={},force=false){
     saved={...defaults,...value};const dark=saved.theme==='dark'||saved.theme==='system'&&media.matches;
     const p={...saved,lang:saved.lang==='en'?'en':'fr',resolvedTheme:dark?'dark':'light'};
-    const key=JSON.stringify(p);root.lang=p.lang;root.dataset.commonsTheme=p.resolvedTheme;
+    const key=JSON.stringify(p);root.lang=p.lang;root.dataset.commonsLang=p.lang;root.dataset.commonsTheme=p.resolvedTheme;
     root.classList.toggle('commons-large',!!p.largeText);root.classList.toggle('commons-contrast',!!p.highContrast);root.classList.toggle('commons-dyslexia',!!p.dyslexia);root.classList.toggle('commons-reduce',!!p.reduceMotion);root.classList.toggle('commons-hide-preview',!!p.hideDocumentPreviews);
     if(force||key!==last){last=key;callbacks.forEach(fn=>{try{fn(p)}catch(err){console.error('Commons preference bridge',id,err)}})}
     return p;

@@ -38,3 +38,49 @@ html[data-commons=delay] body{--deep:var(--pc-sidebar);--dark:var(--pc-ink);--ma
 html[data-commons=delay] .hero{--white:#fff;--dark:#fff}
 html[data-commons=cost][data-commons-theme],html[data-commons=metadata][data-commons-theme]{--cream:var(--pc-paper)!important;--text:var(--pc-ink)!important;--muted:var(--pc-muted)!important;--white:var(--pc-surface)!important;--line:var(--pc-line)!important;--shadow:var(--pc-shadow)!important;--shadow-soft:var(--pc-shadow)!important}
 html[data-commons=metadata][data-commons-theme]{--deep:var(--pc-sidebar)!important;--dark:var(--pc-ink)!important;--main:var(--pc-accent)!important;--soft:var(--pc-tint)!important;--mx-bg:var(--pc-paper)!important;--mx-bg2:var(--pc-paper)!important;--mx-panel:var(--pc-surface)!important;--mx-panel2:var(--pc-tint)!important;--mx-line:var(--pc-line)!important;--mx-green:var(--pc-accent)!important;--mx-text:var(--pc-ink)!important;--mx-muted:var(--pc-muted)!important}
+
+/* V0.5.1 — Commons layout and component language, not just colour replacement. */
+html[data-commons] [data-commons-language-control]{display:none!important}
+html[data-commons] :is(.onboarding-language-bar,[data-language],#langBtn,#lang,#langSegment,#setLang){display:none!important}
+html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead){border-radius:16px!important;background:var(--pc-sidebar)!important;color:var(--pc-sideink)!important;box-shadow:none!important;border:1px solid var(--pc-line)!important}
+html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead) :is(h1,h2,h3,p,.eyebrow,.section-kicker,.hero__copy){color:inherit!important}
+html[data-commons] :is(h1,h2,h3,.panel-title,.protocol-title,.section-title,.pagehead h1,.step-card h3){font-family:var(--pc-font)!important;font-weight:650!important;letter-spacing:-.035em!important;text-shadow:none!important;text-transform:none!important}
+html[data-commons] :is(.hero h1,.hero h2,.pagehead h1){font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;font-size:clamp(1.7rem,3.8vw,2.8rem)!important}
+html[data-commons] :is(.eyebrow,.section-kicker,.sidebar-title,.brand-copy span,.group){font-size:.72rem!important;letter-spacing:.13em!important;text-transform:uppercase!important}
+html[data-commons] :is(.panel,.card,.form-section,.metric-card,.step-card,.summary-side,.summary-main,.composition-card,.study-card,.scenario-card,.project,.activity-card,.export-card,.privacy-item,.batch-row,.history-item,.preview,.form-subsection,.format-shortcuts-block,.coherence-panel,.protocol-progress-card,.protocol-minimap,.trace-summary__item,.mode-card,.option-card,.metric-focus,.metric-grid,.breakdown,.empty,.onboarding-card){background:var(--pc-surface)!important;background-image:none!important;border:1px solid var(--pc-line)!important;color:var(--pc-ink)!important;box-shadow:none!important;border-radius:12px!important;text-shadow:none!important}
+html[data-commons] :is(.summary-main__value,.summary-side__value,.metric-value,.stat strong,.metric b,.big-metric strong,.summary-card strong){color:var(--pc-accent)!important;font-family:var(--pc-font)!important;font-weight:750!important;letter-spacing:-.045em!important}
+html[data-commons][data-commons-theme=dark] :is(.summary-main__value,.summary-side__value,.metric-value,.stat strong,.metric b,.big-metric strong,.summary-card strong){color:var(--pc-ink)!important}
+html[data-commons] :is(.toolbar,.controlbar,.workflow-toolbar,.mobile-action-bar,.protocol-mode-row,.view-switch,#tabs,.segmented,.filters,.editor-action-bar,.portfolio-nav__links,.quick-actions-menu,.mobile-actions-sheet){background:var(--pc-surface)!important;border-color:var(--pc-line)!important;box-shadow:none!important;color:var(--pc-ink)!important;border-radius:10px!important}
+html[data-commons] :is(.btn,.button,.iconbtn,.icon-btn,.tool-button,.format-shortcut,.panel-choice,.step-action,.view-switch button,#tabs button,.segmented button,.protocol-mode-row button,.onboarding-button,.mobile-sheet-action,.mode-card,.info-button){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border:1px solid var(--pc-line)!important;box-shadow:none!important;border-radius:8px!important;text-shadow:none!important}
+html[data-commons] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){background:var(--pc-accent)!important;color:#fff!important;border-color:var(--pc-accent)!important}
+html[data-commons].commons-contrast[data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:#111!important}
+html[data-commons] :is(.btn.danger,.button.danger,.mobile-sheet-action--danger){color:#b63c48!important}
+html[data-commons] :is(.mode-card,.format-shortcut,.panel-choice,.tool-button,.view-switch button,.protocol-mode-row button)[aria-pressed=true],html[data-commons] #tabs button[aria-selected=true],html[data-commons] .segmented button.active{background:var(--pc-tint)!important;color:var(--pc-ink)!important;border-color:var(--pc-accent)!important;box-shadow:inset 0 -2px var(--pc-accent)!important}
+html[data-commons] :is(.btn,.button,.tool-button,.panel-choice,.format-shortcut):hover:not(:disabled){border-color:var(--pc-accent)!important;transform:none!important}
+html[data-commons] :is(.sidebar,.portfolio-nav){background:var(--pc-sidebar)!important;border-radius:0!important;border-color:var(--pc-line)!important}
+html[data-commons] .topbar{background:var(--pc-surface)!important;color:var(--pc-ink)!important;border-radius:0!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.nav-btn,.nav button,.portfolio-nav__link){color:var(--pc-sideink)!important;background:transparent!important;border:0!important;box-shadow:none!important;font-weight:550!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.nav-btn.active,.nav button.active,.portfolio-nav__link.is-active){background:#ffffff18!important;color:#fff!important;box-shadow:inset 3px 0 #f6cf88!important}
+html[data-commons] .portfolio-nav__links{background:var(--pc-sidebar)!important;color:var(--pc-sideink)!important}
+html[data-commons] :is(.portfolio-nav__brand,.portfolio-nav__brand-mark,.brand-mark,.brandmark){background:var(--pc-accent)!important;color:#fff!important;box-shadow:none!important;border-radius:9px!important}
+html[data-commons] :is(.major-section-banner,.step-card__head,.section-title,.form-subsection-title){background:var(--pc-surface)!important;background-image:none!important;color:var(--pc-ink)!important;border-color:var(--pc-line)!important;text-shadow:none!important}
+html[data-commons] .major-section-banner{border-left:4px solid var(--pc-accent)!important;border-radius:10px!important}
+html[data-commons] :is(.major-section-banner__number,.step-number,.metric-focus .big-metric){background:var(--pc-tint)!important;color:var(--pc-ink)!important;border-radius:8px!important}
+html[data-commons] :is(.major-section-banner__title,.form-subsection-title span,.mode-card__formula,.panel-title){color:var(--pc-ink)!important}
+html[data-commons] :is(.help-dialog,.onboarding-dialog,.customization-panel,.command-dialog,dialog,.modal-card){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border:1px solid var(--pc-line)!important;border-radius:14px!important;box-shadow:0 12px 45px #0003!important}
+html[data-commons] :is(table,thead,tbody,tr,th,td){border-color:var(--pc-line)!important}
+html[data-commons] th{background:var(--pc-tint)!important;color:var(--pc-ink)!important;font-weight:650!important}
+html[data-commons] td{color:var(--pc-ink)!important}
+html[data-commons] :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),textarea,select){min-height:38px;box-shadow:none!important}
+html[data-commons] :is(input,textarea)::placeholder{color:var(--pc-muted)!important}
+html[data-commons=metadata] :is(.nav-icon,.hero-card .hero-symbol,.dropzone,.user-card,.local-card){border-color:var(--pc-line)!important;box-shadow:none!important;text-shadow:none!important}
+html[data-commons=metadata] :is(.hero-card,.dropzone,.preview,.form-subsection,.editor-status,.brand-copy,.stat,.card,.editor-action-bar){font-family:var(--pc-font)!important}
+html[data-commons=metadata] :is(.hero-card,.dropzone,.form-subsection)::before,html[data-commons=metadata] :is(.hero-card,.dropzone,.form-subsection)::after{box-shadow:none!important;text-shadow:none!important;background-image:none!important}
+html[data-commons=metadata] .dropzone{background:var(--pc-tint)!important;color:var(--pc-ink)!important;border-radius:12px!important}
+html[data-commons=metadata] :is(.hero-card,.brand-copy) :is(strong,span){font-family:var(--pc-font)!important;text-shadow:none!important}
+html[data-commons=cost] #page-dashboard>.pagehead .btn:not(.primary){background:var(--pc-surface)!important;color:var(--pc-ink)!important}
+html[data-commons=cost] :is(.pagehead h1::after,#page-dashboard>.pagehead::after){display:none!important}
+html[data-commons=gant] :is(.chart,#chart){border-color:var(--pc-line)!important;background:var(--pc-surface)!important}
+html[data-commons=delay] :is(.summary-card,.metric,.big-metric){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border-color:var(--pc-line)!important}
+html[data-commons=delay] .hero .summary-card{background:var(--pc-surface)!important;color:var(--pc-ink)!important}
+@media(max-width:720px){html[data-commons] :is(.card,.panel,.project,.study-card,.activity-card){border-radius:9px!important}html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead){border-radius:12px!important}html[data-commons] :is(.toolbar,.workflow-toolbar,.controlbar){max-width:100%}}

@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.5.0, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.5.1, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -94,3 +94,10 @@ Cinq applications autonomes sont embarquées dans Commons, sans modification de 
 | DelayCalculator | [DelayCalculator](https://github.com/lucper01/DelayCalculator) | e34518f1fcf1fc38deaa47a5f780ce1d58a46f1a |
 
 Les modules natifs existants (ThèsePilot, etc.) restent disponibles indépendamment de ces cinq espaces complets. La copie intégrée de DelayCalculator utilise le point d'entrée index.html du dépôt source ; les fichiers app.js/app.css historiques restent présents mais ne sont pas chargés par ce point d'entrée. Les sélecteurs de préférences originaux restent accessibles dans les applications pour les réglages spécifiques ; le menu Commons permet d'appliquer les préférences communes.
+
+
+## V0.5.1 — PWA et harmonisation graphique
+
+PhD Commons est installable en PWA sur mobile et ordinateur via le menu Installer et les mécanismes natifs de Chrome, Edge et Safari. Le manifeste comprend des icônes PNG et maskable, des raccourcis et un périmètre propre à PhD Commons. Les ressources statiques des outils natifs et intégrés sont précachées lors du premier chargement connecté ; les bibliothèques MetaData distantes sont mises en cache si disponibles. Le service worker conserve uniquement les caches de Commons, sans toucher aux applications autonomes. Aucun service worker ne transmet les données de travail.
+
+Les copies intégrées utilisent la DA Commons (navigation, cartes, formulaires, tableaux, dialogues, typographie, boutons et états clairs/sombres). Les sélecteurs de langue internes sont masqués et désactivés ; la langue est pilotée par le menu global. Le mode plein écran conserve le menu Commons. GantThesis commence avec un planning vide ; le modèle doctoral d'exemple n'est généré que sur demande. Les plannings existants non modifiés par cette option sont conservés.

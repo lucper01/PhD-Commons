@@ -9,7 +9,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>CostLab Calculator</title>
   <link rel="stylesheet" href="styles.css" />
-<link rel="stylesheet" href="../commons-theme.css?v=0.5.0"><script src="../commons-bridge.js?v=0.5.0"></script></head>
+<link rel="stylesheet" href="../commons-theme.css?v=0.5.1"><script src="../commons-bridge.js?v=0.5.1"></script></head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
@@ -45,7 +45,7 @@
       <div class="topbar-actions">
         <a class="btn small primary" id="windowsDownloadBtn" href="#" hidden rel="noopener"><span data-i18n="windowsDownload">Télécharger Windows</span></a>
         <button class="btn small" id="quickAddStudy">+ <span data-i18n="study">Étude</span></button>
-        <button class="iconbtn" id="langBtn" title="Français / English">FR</button>
+        <button class="iconbtn" id="langBtn" data-commons-language-control hidden inert title="Français / English">FR</button>
         <button class="iconbtn" id="themeBtn" title="Thème">◐</button>
       </div>
     </header>
@@ -146,7 +146,7 @@
         <div class="settings-grid">
           <div class="setting"><label>Thème<select id="setTheme"><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
           <div class="setting"><label>Couleur<select id="setAccent"><option value="green">Vert</option><option value="cassis">Cassis</option><option value="blue">Bleu</option></select></label></div>
-          <div class="setting"><label>Langue<select id="setLang"><option value="fr">Français</option><option value="en">English</option></select></label></div>
+          <div class="setting" data-commons-language-control hidden inert><label>Langue<select id="setLang"><option value="fr">Français</option><option value="en">English</option></select></label></div>
           <div class="setting"><label>Taille du texte<select id="setScale"><option value="0.9">90 %</option><option value="1">100 %</option><option value="1.1">110 %</option><option value="1.2">120 %</option><option value="1.35">135 %</option></select></label></div>
           <div class="setting"><label><input id="setContrast" type="checkbox" style="width:auto"> Contraste élevé</label></div>
           <div class="setting"><label><input id="setDyslexia" type="checkbox" style="width:auto"> Police facilitant la lecture</label></div>

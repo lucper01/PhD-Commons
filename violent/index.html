@@ -3,11 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#075b63">
+  <meta name="theme-color" content="#25284a">
   <meta name="description" content="Un outil de sensibilisation aux violences et aux relations de travail problématiques pendant le doctorat.">
   <title>ViolenThese | Le violentomètre de la thèse</title>
   <link rel="icon" type="image/svg+xml" href="favicon.v05.svg">
   <link rel="stylesheet" href="style.v05.css">
+  <style id="commons-identity">
+/* PhD Commons — identité du module Vivre le doctorat. Les couleurs de gravité
+   restent indépendantes de la palette d'interface. */
+:root{
+ --bg:#f7f7fb;--surface:#fff;--text:#25284a;--muted:#656981;--heading:#25284a;
+ --accent:#a73b50;--accent-solid:#a73b50;--accent-ink:#fff;--soft:#fce0e7;--line:#dce0eb;--focus:#b37300;
+ --mast:#232644;--mast-ink:#e7e9f3;--mast-line:#3a4058;
+ --font:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ --serif:Georgia,"Times New Roman",serif;
+}
+html[data-theme=dark]{
+ --bg:#141728;--surface:#202438;--text:#eef0fb;--muted:#b6bdd5;--heading:#eef0fb;
+ --accent:#ffb6c6;--accent-solid:#f5acc0;--accent-ink:#351923;--soft:#392b40;--line:#3a4058;--focus:#e2c47d;
+ --mast:#171a2c;--mast-ink:#e7e9f3;--mast-line:#3a4058;
+}
+html[data-contrast=true]:not([data-theme=dark]){
+ --bg:#fff;--surface:#fff;--text:#000;--muted:#202020;--heading:#000;--accent:#000;--accent-solid:#000;--accent-ink:#fff;--soft:#fff;--line:#444;--focus:#004bad;
+ --mast:#000;--mast-ink:#fff;--mast-line:#fff;
+}
+html[data-theme=dark][data-contrast=true]{
+ --bg:#000;--surface:#111;--text:#fff;--muted:#fff;--heading:#fff;--accent:#fff;--accent-solid:#fff;--accent-ink:#000;--soft:#000;--line:#fff;--focus:#ffee72;
+ --mast:#000;--mast-ink:#fff;--mast-line:#fff;
+}
+@media screen{
+ body{font-family:var(--font);line-height:1.55}
+ .shell{width:min(calc(100% - 48px),1200px)}
+ .masthead{background:var(--surface);color:var(--text);border-bottom:1px solid var(--line)}
+ .nav{min-height:70px;gap:14px;padding-block:12px}
+ .brand{font-size:1.25rem;font-weight:800;letter-spacing:-.06em;color:var(--heading);gap:10px}
+ .brand-mark{width:38px;height:38px;border-radius:9px}
+ .brand-accent{color:var(--accent)}
+ .brand small{color:var(--muted);font-size:.64rem;letter-spacing:.10em;text-transform:uppercase;font-weight:600}
+ .nav-links{gap:4px;font-size:.86rem}
+ .nav-links a{color:var(--text);border:1px solid transparent;border-radius:7px;padding:8px 10px}
+ .nav-links a:hover,.nav-links a:focus-visible{border-color:var(--line);background:var(--bg);color:var(--accent)}
+ .button,.customize{min-height:42px;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:.88rem;font-weight:650;color:var(--heading);background:var(--surface);gap:8px}
+ .customize:hover,.button.subtle:hover{border-color:var(--accent);background:var(--soft)}
+ .button.primary{color:var(--accent-ink);background:var(--accent-solid);border-color:var(--accent-solid)}
+ .hero{margin-top:24px;margin-bottom:20px;min-height:280px;padding:clamp(22px,4vw,48px);background:var(--soft);border:1px solid var(--line);border-radius:16px;gap:clamp(20px,4vw,44px);grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr)}
+ .hero h1{font-family:var(--serif);font-size:clamp(2.5rem,5.1vw,4.6rem);font-weight:400;line-height:1;letter-spacing:-.055em;color:var(--accent);max-width:14ch;margin:15px 0}
+ .hero .kicker{font-size:.72rem;letter-spacing:.14em;font-weight:750}
+ .dot{width:8px;height:8px;border-radius:50%}
+ .hero-copy>p{color:var(--text);font-size:1.03rem;line-height:1.55}
+ .hero-actions{gap:9px;margin-top:22px}
+ .hero .button.primary{min-height:46px;padding:10px 16px;font-size:.9rem;gap:12px}
+ .hero .button.subtle{border:1px solid var(--line);background:var(--surface);text-decoration:none;padding:10px 14px}
+ .hero-copy .hero-meta{color:var(--muted);font-size:.78rem}
+ .hero-visual{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:16px}
+ .visual-caption{font-size:.72rem;color:var(--muted);letter-spacing:.12em;margin-bottom:10px}
+ .visual-index{color:var(--accent)}
+ .visual-track{gap:7px}
+ .visual-stage{border:1px solid var(--line);border-radius:8px;overflow:hidden;grid-template-columns:45px minmax(0,1fr) 12px;gap:10px;padding-right:10px;min-height:48px;color:var(--heading);font-size:.87rem}
+ .visual-stage:last-child{border-bottom:1px solid var(--line)}
+ .visual-stage>span:first-child{font-size:1rem;font-weight:800;border-right:none;letter-spacing:-.03em}
+ .visual-stage>span:first-child:after{display:none}
+ .visual-dot{width:9px;height:9px;border-radius:50%;transform:none}
+ .hero-visual p{font-size:.78rem;margin-top:10px}
+ .content{padding-bottom:32px}
+ .section{margin-top:28px;padding:clamp(18px,3vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+ .section-head{margin-bottom:15px}
+ h2{font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:750;line-height:1.2;letter-spacing:-.035em;margin:8px 0 12px}
+ .section .kicker,.intro .kicker{font-size:.73rem;letter-spacing:.12em;color:var(--accent)}
+ .test-section{margin-top:0;border-left:4px solid var(--accent)}
+ .test-widget{border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,24px);background:var(--bg)}
+ .test-widget h3{font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:700;letter-spacing:-.025em}
+ .test-privacy,.note,.support-note{border-radius:4px 8px 8px 4px;background:var(--soft);color:var(--text);border-left:3px solid var(--accent);padding:11px 13px;font-size:.86rem}
+ .test-progress{height:8px;border:0;border-radius:8px;background:var(--line)}
+ .test-progress span{border-radius:8px}
+ .test-answers{gap:9px;border:0}
+ .test-answer{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:12px;min-height:54px;font-size:.91rem;font-weight:620}
+ .test-answer:has(input:checked){border-color:var(--accent);background:var(--soft);box-shadow:none}
+ .test-answer:focus-within{outline-offset:2px}
+ .test-result{border-radius:8px;border-left-width:4px}
+ .test-guidance{gap:10px;border:0}
+ .test-guidance article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+ .test-urgent{border-radius:4px 8px 8px 4px}
+ .intro{padding:24px 0 0;gap:22px}
+ .intro h2{max-width:none}
+ .filter{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+ .filter select{border-radius:7px}
+ #levels{display:grid;gap:12px;background:transparent;border:0}
+ .level{grid-template-columns:minmax(0,205px) minmax(0,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+ .level-header{border-left-width:5px;padding:16px;gap:8px}
+ .level-header h3{font-size:1.1rem;letter-spacing:-.02em}
+ .level-num{font-size:2rem;font-weight:800;letter-spacing:-.04em}
+ .level-list{padding:4px 16px}
+ .scenario{padding:12px 0;gap:8px}
+ .scenario-marker{border-radius:50%}
+ .tag{font-size:.72rem}
+ .resources{gap:11px;border:0;background:transparent}
+ .resources article,.resources article:last-child{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--bg)}
+ .resource-icon{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0;border:0;border-radius:9px;background:var(--soft);color:var(--accent);font-size:1rem}
+ .resources h3{font-size:1.05rem}
+ .resources p{font-size:.88rem}
+ .official-links{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+ footer{background:var(--bg);color:var(--text);border-top:1px solid var(--line);padding:16px 0}
+ .footer-inner p,.footer-inner a{color:var(--muted)}
+ dialog{border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 12px 40px #23264422}
+ dialog::backdrop{background:#23264488}
+ .close,.segments button,.pref-actions button{border-radius:8px}
+ .options label{padding:10px 4px}
+ html[data-dyslexia=true] body,html[data-dyslexia=true] h1,html[data-dyslexia=true] h2,html[data-dyslexia=true] h3{font-family:Verdana,Arial,sans-serif;letter-spacing:.02em;line-height:1.5}
+ html[data-contrast=true] .hero,html[data-contrast=true] .test-section,html[data-contrast=true] .section{border:2px solid var(--line)}
+}
+@media screen and (max-width:1000px){
+ .nav{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .nav-links{border-top:1px solid var(--line);padding-top:8px;justify-content:flex-start}
+}
+@media screen and (max-width:720px){
+ .shell{width:calc(100% - 28px)}
+ .hero{grid-template-columns:1fr;gap:20px;margin-top:14px;padding:22px}
+ .hero h1{font-size:clamp(2.35rem,9vw,3.8rem)}
+ .hero-visual{padding:12px}
+ .section{margin-top:20px;padding:16px}
+ .test-section{margin-top:0}
+ .intro{grid-template-columns:1fr;padding-top:20px;gap:6px}
+ .level{grid-template-columns:1fr}
+ .level-header{padding:13px;gap:5px 12px}
+ .level-header p{grid-column:2}
+ .resources{grid-template-columns:1fr}
+}
+@media screen and (max-width:440px){
+ .shell{width:calc(100% - 20px)}
+ .brand{font-size:1.08rem;gap:6px}
+ .brand-mark{width:32px;height:32px}
+ .customize{font-size:.73rem;padding:8px;gap:4px}
+ .nav-links{gap:2px;font-size:.78rem}
+ .nav-links a{padding:6px 7px}
+ .hero{padding:16px}
+ .hero h1{font-size:clamp(2.1rem,10vw,3.1rem)}
+ .hero-actions .button{width:100%;justify-content:center}
+ .section{padding:13px}
+ .test-widget{padding:12px}
+ .test-answers{grid-template-columns:1fr}
+ .test-actions .button{min-width:0;overflow-wrap:anywhere}
+ html[data-large-text=true] .hero h1,html[data-dyslexia=true] .hero h1{font-size:clamp(2rem,9vw,2.7rem)}
+}
+</style>
   <script src="app.v05.js" defer></script>
 </head>
 <body>
@@ -15,7 +153,7 @@
   <header class="masthead">
     <div class="shell nav">
       <a class="brand" href="#" aria-label="ViolenThese">
-        <svg class="brand-mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="#143938"/><path d="M12 9h9v7h-9z" fill="#ce4851"/><path d="M12 17h15v7H12z" fill="#ee9250"/><path d="M12 25h21v7H12z" fill="#f3ce63"/><path d="M12 33h27v7H12z" fill="#91d0ad"/><path d="M7 9v32" stroke="#fff" stroke-width="2"/></svg>
+        <svg class="brand-mark" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#a73b50"/><path d="M12 9h9v7h-9z" fill="#ce4851"/><path d="M12 17h15v7H12z" fill="#ee9250"/><path d="M12 25h21v7H12z" fill="#f3ce63"/><path d="M12 33h27v7H12z" fill="#91d0ad"/><path d="M7 9v32" stroke="#fff" stroke-width="2"/></svg>
         <span class="brand-type">Violen<span class="brand-accent">These</span><small data-i18n="brandSubtitle">Le violentomètre doctoral</small></span>
       </a>
       <nav class="nav-links" data-i18n-aria="navLabel" aria-label="Navigation principale">

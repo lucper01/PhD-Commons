@@ -58,3 +58,18 @@ Les données des nouveaux registres restent dans le stockage local ; les formula
 Les séquences de Williams sont intégralement équilibrées lorsque les effectifs permettent de couvrir les séquences ; le générateur refuse les combinaisons dépassant les limites de calcul. StatCompass exclut les entrées non numériques / manquantes de manière explicite et ne propose pas de décision statistique automatique.
 
 Tests : `node tests/advanced.test.js` (sans dépendance externe).
+
+## V0.3 — ateliers spécialisés
+
+Les 19 modules conservent leurs ateliers de la V0.2. L'espace Outils avancés propose désormais 64 vues spécialisées (128 rendus FR/EN testés), dont :
+- Éthico : audit de préparation, registre des risques, trame d'information et de consentement.
+- CRediTool : attribution groupée des 14 rôles, référentiel, suivi des retours et invalidation des confirmations lorsque les contributions changent.
+- IntégriScience : audit reproductibilité, registre des corrections et incidents, journal existant préservé.
+- PosterLab : audit éditorial, narration et calcul des dimensions d'impression.
+- PhDPass : calendrier, justificatifs et objectifs par compétence.
+- ExperimentLab : estimation de durée ; StatCompass : profil CSV ; ChronoLab : écarts temporels mesurés ; ThèseVisible : budget-temps ; ThèseMap : audit des liens ; ThèseScope : tendances.
+- Les autres espaces proposent des fiches de préparation et des points de vérification spécifiques à leur domaine.
+
+Les fiches sensibles et audits sont en mémoire de session avec export explicite. Les registres de corrections (sans noms ni accusations) et objectifs de compétences utilisent le stockage local et la sauvegarde existante. Les audits mesurent uniquement l'avancement documentaire, jamais une conformité réglementaire ou une approbation institutionnelle. Les calculs de durée et d'impression sont des estimations.
+
+`node tests/advanced.test.js` et `node tests/render.test.js` vérifient les calculs, la compatibilité des sauvegardes et le rendu des ateliers FR/EN avec un DOM de test. L'interface ViolenThèse intégrée reprend la palette, la typographie et les dimensions de composants PhD Commons, en conservant les couleurs de gravité et les fonctions existantes.

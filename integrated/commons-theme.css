@@ -142,3 +142,5 @@ html[data-commons=gant] :is(.panel .metrics span,.panel #heroMetrics span){color
 /* V0.5.3 — final live contrast fixes for nested navigation and result details. */
 html[data-commons=dilution] .summary-main .summary-main__detail,html[data-commons=dilution] .summary-side .summary-side__detail{color:var(--pc-muted)!important}
 html[data-commons][data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:var(--pc-on-accent)!important}
+/* Small labels retain the darker action accent in light mode. */
+html[data-commons=dilution][data-commons-theme=light] :is(.volume-chip__label,.metric-label,.major-section-banner__eyebrow,.results-content .section-kicker){color:var(--pc-accent)!important}

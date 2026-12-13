@@ -19,7 +19,7 @@ html[data-commons] :is(.hero,.portfolio-nav,header:not(.topbar)) :is(h1,h2,.eyeb
 html[data-commons] :is(.hero,.portfolio-nav,header:not(.topbar)) p{color:#e0e3f0!important}
 html[data-commons] :is(.hero h1,header h1){font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;letter-spacing:-.04em}
 html[data-commons] :is(.btn.primary,.btn.green,.button.primary,button.primary){background:var(--pc-accent)!important;color:white!important;border-color:var(--pc-accent)!important}
-html[data-commons][data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,button.primary){background:var(--pc-accent)!important;color:#fff!important}
+html[data-commons][data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,button.primary){background:var(--pc-accent)!important;color:var(--pc-on-accent)!important}
 html[data-commons] :is(.sidebar,.topbar){background:var(--pc-sidebar)!important;color:var(--pc-sideink)!important;border-color:var(--pc-line)!important}
 html[data-commons] .sidebar :is(.brand-copy,.brand,.nav,.group,.sidebar-title,.nav-btn,.nav button,.sidebar-footer,.side-footer){color:var(--pc-sideink)!important}
 html[data-commons] .sidebar :is(.nav-btn.active,.nav button.active){background:#ffffff18!important;color:#fff!important;box-shadow:inset 3px 0 #f6cf88!important}
@@ -50,7 +50,7 @@ html[data-commons] :is(.eyebrow,.section-kicker,.sidebar-title,.brand-copy span,
 html[data-commons] :is(.panel,.card,.form-section,.metric-card,.step-card,.summary-side,.summary-main,.composition-card,.study-card,.scenario-card,.project,.activity-card,.export-card,.privacy-item,.batch-row,.history-item,.preview,.form-subsection,.format-shortcuts-block,.coherence-panel,.protocol-progress-card,.protocol-minimap,.trace-summary__item,.mode-card,.option-card,.metric-focus,.metric-grid,.breakdown,.empty,.onboarding-card){background:var(--pc-surface)!important;background-image:none!important;border:1px solid var(--pc-line)!important;color:var(--pc-ink)!important;box-shadow:none!important;border-radius:12px!important;text-shadow:none!important}
 html[data-commons] :is(.summary-main__value,.summary-side__value,.metric-value,.stat strong,.metric b,.big-metric strong,.summary-card strong){color:var(--pc-accent)!important;font-family:var(--pc-font)!important;font-weight:750!important;letter-spacing:-.045em!important}
 html[data-commons][data-commons-theme=dark] :is(.summary-main__value,.summary-side__value,.metric-value,.stat strong,.metric b,.big-metric strong,.summary-card strong){color:var(--pc-ink)!important}
-html[data-commons] :is(.toolbar,.controlbar,.workflow-toolbar,.mobile-action-bar,.protocol-mode-row,.view-switch,#tabs,.segmented,.filters,.editor-action-bar,.portfolio-nav__links,.quick-actions-menu,.mobile-actions-sheet){background:var(--pc-surface)!important;border-color:var(--pc-line)!important;box-shadow:none!important;color:var(--pc-ink)!important;border-radius:10px!important}
+html[data-commons] :is(.toolbar,.controlbar,.workflow-toolbar,.mobile-action-bar,.protocol-mode-row,.view-switch,#tabs,.segmented,.filters,.editor-action-bar,.quick-actions-menu,.mobile-actions-sheet){background:var(--pc-surface)!important;border-color:var(--pc-line)!important;box-shadow:none!important;color:var(--pc-ink)!important;border-radius:10px!important}
 html[data-commons] :is(.btn,.button,.iconbtn,.icon-btn,.tool-button,.format-shortcut,.panel-choice,.step-action,.view-switch button,#tabs button,.segmented button,.protocol-mode-row button,.onboarding-button,.mobile-sheet-action,.mode-card,.info-button){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border:1px solid var(--pc-line)!important;box-shadow:none!important;border-radius:8px!important;text-shadow:none!important}
 html[data-commons] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){background:var(--pc-accent)!important;color:#fff!important;border-color:var(--pc-accent)!important}
 html[data-commons].commons-contrast[data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:#111!important}
@@ -138,3 +138,7 @@ html[data-commons=metadata] :is(.hero-card,.dropzone,.section-head,.topbar) :is(
 html[data-commons=delay] .hero .summary-card span{color:var(--pc-muted)!important}
 html[data-commons=gant] :is(.metrics span,#heroMetrics span){color:var(--pc-sideink)!important;background:#ffffff0b!important;border-color:#ffffff26!important}
 html[data-commons=gant] :is(.panel .metrics span,.panel #heroMetrics span){color:var(--pc-ink)!important;background:var(--pc-tint)!important;border-color:var(--pc-line)!important}
+
+/* V0.5.3 — final live contrast fixes for nested navigation and result details. */
+html[data-commons=dilution] .summary-main .summary-main__detail,html[data-commons=dilution] .summary-side .summary-side__detail{color:var(--pc-muted)!important}
+html[data-commons][data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:var(--pc-on-accent)!important}

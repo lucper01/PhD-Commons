@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.5.2, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.5.3, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -106,3 +106,7 @@ Les copies intégrées utilisent la DA Commons (navigation, cartes, formulaires,
 ## V0.5.2 — audit ergonomique des couleurs
 
 Les 34 outils et les cinq interfaces embarquées utilisent des accents distincts en mode clair et sombre, calculés pour un contraste minimal de 5:1 sur les surfaces de référence (objectif texte courant 4,5:1). Un test automatisé contrôle les 240 combinaisons de texte/fond de référence. Les boutons sélectionnés adaptent leur premier plan au fond, le changement de thème ne conserve plus un fond clair précédent, et les couleurs d'alerte, de focus, de favoris et de navigation suivent les modes. Les principaux écarts observés sur les cinq copies ont été corrigés : navigation Dilution, titres et icônes de MetaData, cartes et légendes de DelayCalculator, textes et indicateurs de GantThesis et CostLab. Les couleurs de données et de graphiques scientifiques ne sont pas modifiées par cette normalisation. Ce contrôle des palettes et un audit visuel ne constituent pas une certification d'accessibilité exhaustive.
+
+## V0.5.3 — vérification visuelle complémentaire
+
+Correction du fond de la navigation Dilution, du détail de concentration et du texte des boutons primaires en mode sombre.

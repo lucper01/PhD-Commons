@@ -1,13 +1,13 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.2.0, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.4.0, interface bilingue FR / EN, mobile et ordinateur.
 
-## 19 modules
-- **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits.
-- **Éthique et intégrité :** Éthico, CRediTool, IntégriScience.
-- **Méthodes :** ExperimentLab, StatCompass, ProtoCheck, ChronoLab.
-- **Organisation et transmission :** ThèseMap, PeerReviewLab, OpenScienceCheck, PosterLab, PhDPass, ScienceBridge, LabHandOver.
+## 29 modules
+- **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext.
+- **Éthique et intégrité :** Éthico, CRediTool, IntégriScience, PreRegLab.
+- **Méthodes :** ExperimentLab, StatCompass, ProtoCheck, ChronoLab, PowerLab, DataLab, LabJournal.
+- **Organisation et transmission :** ThèseMap, PeerReviewLab, OpenScienceCheck, PosterLab, PhDPass, ScienceBridge, LabHandOver, BiblioLab, ArticleLab, DefenseLab, TeachLab.
 
 ## Démarrage
 Application statique sans dépendances. Dans la racine du dépôt, exécuter `python -m http.server 8000`, puis ouvrir http://localhost:8000. Pour GitHub Pages, publier la racine de la branche main.
@@ -73,3 +73,9 @@ Les 19 modules conservent leurs ateliers de la V0.2. L'espace Outils avancés pr
 Les fiches sensibles et audits sont en mémoire de session avec export explicite. Les registres de corrections (sans noms ni accusations) et objectifs de compétences utilisent le stockage local et la sauvegarde existante. Les audits mesurent uniquement l'avancement documentaire, jamais une conformité réglementaire ou une approbation institutionnelle. Les calculs de durée et d'impression sont des estimations.
 
 `node tests/advanced.test.js` et `node tests/render.test.js` vérifient les calculs, la compatibilité des sauvegardes et le rendu des ateliers FR/EN avec un DOM de test. L'interface ViolenThèse intégrée reprend la palette, la typographie et les dimensions de composants PhD Commons, en conservant les couleurs de gravité et les fonctions existantes.
+
+## V0.4 — cycle doctoral complet
+
+Dix nouveaux modules, tous bilingues, complètent les 19 outils existants : BiblioLab (import CSL JSON/RIS, bibliothèque et matrice), PowerLab (puissance t non centrale, effectifs, attrition), PreRegLab (projet et instantanés locaux), DataLab (CSV/TSV, transformations explicites, format long), ThèsePilot (jalons, Gantt, dépendances), LabJournal (carnet et historique local), ArticleLab (IMRaD, rédaction et préparation de soumission), DefenseLab (plan, chronomètre, questions), TeachLab (heures, coefficients, préparation pédagogique), PhDNext (candidatures et compétences). Les nouveaux espaces sont définis dans suite.js. Les documents avancés secondaires restent en mémoire et sont exportables; les registres et documents principaux explicitement enregistrés sont stockés localement. DataLab et les répétitions de soutenance ne persistent pas. Les calculs de puissance ne s’appliquent qu’aux tests t spécifiés; les plans complexes exigent une méthode dédiée. Aucun dépôt, envoi ou synchronisation externe automatique.
+
+Tests : `node tests/advanced.test.js`, `node tests/render.test.js`.

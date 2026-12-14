@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.5.3, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.5.4, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -110,3 +110,7 @@ Les 34 outils et les cinq interfaces embarquées utilisent des accents distincts
 ## V0.5.3 — vérification visuelle complémentaire
 
 Correction du fond de la navigation Dilution, du détail de concentration et du texte des boutons primaires en mode sombre.
+
+## V0.5.4 - PowerLab
+
+Trois objectifs distincts : effectif a priori (effectif analysable et recrutement par groupe après attrition), puissance à effectif fixé et effet minimal détectable. Neuf tests : t indépendant (allocation inégale possible), t apparié, t à un échantillon, Pearson (approximation Fisher z), ANOVA inter-sujets équilibrée et intra-sujets à un facteur sous symétrie composée (sphéricité), chi carré (approximation asymptotique), régression multiple (F global à plan fixé) et deux proportions indépendantes (approximation arcsinus). Les tailles d’effet peuvent être converties à partir de paramètres bruts pour les tests concernés. Les hypothèses et limites sont affichées, les plans plus complexes nécessitent une simulation. Tests numériques avec références SciPy, vérification des inversions d’effectif et rendus FR/EN.

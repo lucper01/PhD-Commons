@@ -1,5 +1,5 @@
 // PhD Commons offline shell. Only caches within this application scope are managed.
-const CACHE='phdc-shell-v0.6.1',PREFIX='phdc-shell-';
+const CACHE='phdc-shell-v0.6.2',PREFIX='phdc-shell-';
 const ASSETS=[
   "./",
   "./index.html",
@@ -10,10 +10,10 @@ const ASSETS=[
   "./icons/maskable-512.png",
   "./style.css?v=0.6.1",
   "./catalog.js?v=0.5.3",
-  "./app.js?v=0.6.1",
+  "./app.js?v=0.6.2",
   "./modules.js?v=0.6.1",
   "./advanced.js?v=0.6.1",
-  "./suite.js?v=0.6.1",
+  "./suite.js?v=0.6.2",
   "./integrations.js?v=0.6.1",
   "./pwa.js?v=0.5.3",
   "./integrated/commons-bridge.js?v=0.5.3",

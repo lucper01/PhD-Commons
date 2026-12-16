@@ -35,3 +35,12 @@ assert.equal(extension.deadlines.length,2);assert.equal(extension.deadlines[0].d
 assert.equal(extension.pace.written,2);assert.equal(extension.pace.remaining,98);assert.equal(extension.pace.perDay,25);assert.equal(extension.expired.perDay,null);
 assert.equal(extension.budget.total,17);assert.equal(extension.budget.remaining,-2);assert.equal(extension.budget.rows[0][0],'A');assert.equal(extension.budget.rows[1][1],5);
 console.log('PASS: V0.6 coverage, frequencies, deadline ordering, writing pace and presentation budget.');
+let frequencyChange;
+const originalQuery=adv.querySelector;
+adv.querySelector=selector=>selector==='#dl-frequency-col'?{addEventListener:(evt,cb)=>{if(evt==='change')frequencyChange=cb}}:originalQuery(selector);
+vm.runInContext(`current='datawork';prefs.lang='fr';suiteMemory.datawork={work:dlParse('id,groupe\\n1,A\\n2,A\\n3,B\\n4,',',')};plusView.datawork='frequency';advFunctions.datawork()`,context);
+assert.equal(typeof frequencyChange,'function');
+frequencyChange({target:{value:'groupe'}});
+assert.ok(adv.innerHTML.includes('<td>A</td><td>2</td><td>50 %</td>'),adv.innerHTML);
+assert.ok(adv.innerHTML.includes('<td>B</td><td>1</td><td>25 %</td>'));
+console.log('PASS: DataLab advanced-workspace change event recomputes selected-column frequencies.');

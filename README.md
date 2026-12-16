@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.6.1, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.6.2, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -127,3 +127,7 @@ Tests : `node tests/render.test.js`, `node tests/advanced.test.js`, `node tests/
 ## V0.6.1 - contrôle visuel en production
 
 Correction des contrastes du résumé GantThesis et des badges/icônes MetaData, titres bilingues et suppression des éléments d’apparence redondants.
+
+## V0.6.2 - vérification fonctionnelle
+
+Actualisation des fréquences DataLab au changement de colonne ; suppression du numéro historique du bouton Outils avancés.

@@ -375,7 +375,7 @@ sExtend('datawork','frequency','Fréquences','Frequencies',()=>{
   const r=dlFrequency(d,col),rows=r.slice(0,100).map(([v,n])=>[v===''?L('(vide)','(blank)'):v,n,fmt(100*n/Math.max(1,d.rows.length))+' %']);
   const opts=d.head.map(v=>'<option value="'+esc(v)+'"'+(v===col?' selected':'')+'>'+esc(v)+'</option>').join('');
   renderA(panel(L('Distribution empirique','Empirical distribution'),field(L('Colonne','Column'),'<select id="dl-frequency-col">'+opts+'</select>')+kv([sSummary(r.length,'Valeurs distinctes','Distinct values'),sSummary(d.rows.length,'Observations','Observations')])+table([L('Valeur','Value'),L('Effectif','Count'),L('Part','Share')],rows.map(x=>x.map(esc)))+(r.length>100?note(L('100 valeurs affichées ; export complet.','100 displayed values; complete export.')):'')+actions(ab('CSV','csv'))));
-  on('#dl-frequency-col','change',e=>{mem.col=e.target.value;advFunctions.datawork()});
+  A().querySelector('#dl-frequency-col')?.addEventListener('change',e=>{mem.col=e.target.value;advFunctions.datawork()});
   aEvent('csv',()=>csvDownload('datalab-frequencies',['value','count','proportion'],r.map(([v,n])=>[v,n,n/Math.max(1,d.rows.length)])));
 });
 sExtend('pilot','deadlines','Échéances prioritaires','Priority deadlines',()=>{

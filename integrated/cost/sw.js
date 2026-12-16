@@ -1,5 +1,5 @@
-const CACHE="phdc-integrated-cost-v0.5.2", PREFIX="phdc-integrated-cost-";
-const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "../commons-bridge.js?v=0.5.2", "../commons-theme.css?v=0.5.2", "./styles.css", "./app-actions.js", "./app-core.js", "./app-render.js"];
+const CACHE="phdc-integrated-cost-v0.6.0", PREFIX="phdc-integrated-cost-";
+const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "../commons-bridge.js?v=0.5.3", "../commons-theme.css?v=0.6.0", "./styles.css", "./app-actions.js", "./app-core.js", "./app-render.js"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const url=new URL(e.request.url),scope=self.registration.scope,shared=ASSETS.some(x=>x.startsWith('../')&&new URL(x,scope).href===url.href);if(e.request.method!=='GET'||url.origin!==self.location.origin||(!url.href.startsWith(scope)&&!shared))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./index.html'):null)||Response.error()}})())});

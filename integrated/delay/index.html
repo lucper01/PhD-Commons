@@ -132,7 +132,7 @@
     @media(max-width:620px){.upcoming-countdown{grid-template-columns:1fr 1fr}.countdown-hero{grid-column:1/-1}}
 
   </style>
-<link rel="stylesheet" href="../commons-theme.css?v=0.5.3"><script src="../commons-bridge.js?v=0.5.3"></script></head>
+<link rel="stylesheet" href="../commons-theme.css?v=0.6.0"><script src="../commons-bridge.js?v=0.5.3"></script></head>
 <body>
 <main class="app">
   <section class="hero">
@@ -142,10 +142,10 @@
         <h1>DelayCalculator</h1>
         <p>Suivez visuellement la progression de n'importe quel projet entre une date de début et une date de fin, en mois, jours, heures et pourcentage.</p>
       </div>
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème" title="Changer de thème">◐</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Changer de thème" title="Changer de thème" data-commons-global-control hidden inert>◐</button>
     </div>
     <div class="toolbar">
-      <button class="btn primary hidden" id="installBtn" type="button">Installer l'application</button>
+      <button class="btn primary hidden" id="installBtn" type="button" data-commons-global-control hidden inert>Installer l'application</button>
       <button class="btn secondary" id="exportBtn" type="button">Exporter</button>
       <label class="btn secondary" style="display:inline-flex;align-items:center;cursor:pointer">Importer<input id="importInput" type="file" accept="application/json" hidden></label>
     </div>

@@ -21,3 +21,17 @@ assert.equal(suite.base,20);assert.equal(suite.p.n,64);assert.equal(suite.paired
 assert.equal(suite.d.rows[0][1],' 1');assert.equal(suite.trim.rows[0][1],'1');assert.equal(suite.long.rows.length,6);assert.equal(suite.dupes,1);
 assert.equal(suite.bib[0].authors,'Smith, J');assert.equal(suite.ris[0].title,'Paper');assert.equal(suite.merge.duplicates,1);assert.equal(suite.teach.counted,10);assert.equal(suite.teach.planned,10);assert.equal(suite.pilot.length,4);assert.equal(suite.backup,true);assert.equal(suite.bad,false);
 console.log('PASS: 20 main-workspace renders, t-test power benchmarks, exact CSV data preservation, reshaping, bibliography import, dependency cycles, teaching totals and backup validation.');
+const extension=vm.runInContext(`(()=>({
+ coverage:bibCoverage([{tags:'EEG; EEG; Cognition',year:'2025',doi:''},{tags:'eeg',year:'2024',doi:'10.test'}]),
+ freq:dlFrequency({head:['group'],rows:[['A'],[''],['A'],['B']]},'group'),
+ deadlines:sDeadlineRows([{title:'B',end:'2026-01-03',status:'todo'},{title:'A',end:'2026-01-01',status:'done'},{title:'C',end:'2025-12-31',status:'todo'}],'2026-01-01','end',x=>x.status!=='done'),
+ pace:articlePace({words:'100',intro:'one two',deadline:'2026-01-04'},'2026-01-01'),
+ expired:articlePace({words:'100',deadline:'2025-12-31'},'2026-01-01'),
+ budget:defenseBudget([{title:'B',order:'2',minutes:'12'},{title:'A',order:'1',minutes:'5'}],15)
+}))()`,context);
+assert.equal(extension.coverage.tags[0][0],'eeg');assert.equal(extension.coverage.tags[0][1],2);
+assert.equal(extension.freq[0][0],'A');assert.equal(extension.freq[0][1],2);assert.equal(extension.freq.reduce((s,x)=>s+x[1],0),4);
+assert.equal(extension.deadlines.length,2);assert.equal(extension.deadlines[0].days,-1);assert.equal(extension.deadlines[1].days,2);
+assert.equal(extension.pace.written,2);assert.equal(extension.pace.remaining,98);assert.equal(extension.pace.perDay,25);assert.equal(extension.expired.perDay,null);
+assert.equal(extension.budget.total,17);assert.equal(extension.budget.remaining,-2);assert.equal(extension.budget.rows[0][0],'A');assert.equal(extension.budget.rows[1][1],5);
+console.log('PASS: V0.6 coverage, frequencies, deadline ordering, writing pace and presentation budget.');

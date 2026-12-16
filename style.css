@@ -89,3 +89,10 @@ html .poster-preview{color:#17233c;background:#fff}html .poster-preview section{
 html.dark .suite-track{background:#414963}html .suite-track>span{border-color:var(--accent)}html .suite-track i{background:var(--accent)}
 html.dark[data-module=scope] .module-head,html.dark[data-module=ethico] .module-head,html.dark[data-module=integrity] .module-head{background:var(--tint)}
 html.full-workspace #main{padding-inline:clamp(12px,2vw,28px)}
+
+/* V0.6 - compact integrated workspace header; the global Commons shell remains the navigation. */
+.integration-info{border-left:1px solid var(--line);padding:10px 12px;gap:10px;margin-bottom:12px;box-shadow:none}
+.integration-info strong{font-size:.86rem}.integration-info p{font-size:.78rem;line-height:1.4;margin-top:3px}
+.integration-links .btn{min-height:34px;padding:6px 10px;font-size:.81rem}
+.integrated-frame{border-radius:11px;min-width:0;box-shadow:none}
+@media(max-width:700px){.integration-info{align-items:flex-start}.integration-info p{max-width:100%}.integration-links{gap:6px}}

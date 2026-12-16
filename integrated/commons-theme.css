@@ -144,3 +144,60 @@ html[data-commons=dilution] .summary-main .summary-main__detail,html[data-common
 html[data-commons][data-commons-theme=dark] :is(.btn.primary,.btn.green,.button.primary,.button--primary,button.primary,.onboarding-button--primary){color:var(--pc-on-accent)!important}
 /* Small labels retain the darker action accent in light mode. */
 html[data-commons=dilution][data-commons-theme=light] :is(.volume-chip__label,.metric-label,.major-section-banner__eyebrow,.results-content .section-kicker){color:var(--pc-accent)!important}
+
+/* V0.6 - embedded workspaces follow Commons' layout, not a second application shell. */
+html[data-commons] [data-commons-global-control] {display:none!important}
+html[data-commons] :is(#themeBtn,#installBtn,#install,#windowsDownloadBtn){display:none!important}
+html[data-commons] :is(.card,.panel,.form-section,.study-card,.scenario-card,.project,.summary-card,.metric,.export-card,.activity-card,.preview,.form-subsection,.settings-group){border-radius:11px!important;box-shadow:none!important}
+html[data-commons] :is(.card,.panel,.section-head,.pagehead,.hero,.hero-card,.toolbar,.topbar){background-image:none!important}
+html[data-commons] :is(.btn,.button,.tool-button,.icon-btn,.iconbtn){font-weight:600!important;letter-spacing:normal!important;text-transform:none!important}
+html[data-commons] :is(.btn:disabled,.button:disabled,button:disabled){opacity:.55!important;cursor:not-allowed!important}
+html[data-commons] :is(.card,.panel,.form-section,.project,.study-card,.hero) :is(h2,h3){line-height:1.28!important}
+html[data-commons] :is(.card,.panel,.form-section,.project,.study-card) :is(.muted,.field-note,.helper,.panel-intro,.sub,.hint,small){color:var(--pc-muted)!important}
+html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead){border-radius:11px!important;background:var(--pc-surface)!important;color:var(--pc-ink)!important;box-shadow:none!important;border:1px solid var(--pc-line)!important}
+html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead) :is(h1,h2,h3,.hero__copy){color:var(--pc-ink)!important}
+html[data-commons] :is(.hero,.hero-card,#page-dashboard>.pagehead) p{color:var(--pc-muted)!important}
+html[data-commons] :is(.hero h1,.hero h2,.pagehead h1,.hero-card h1,.hero-card h2){font-family:var(--pc-font)!important;font-size:clamp(1.3rem,2.4vw,1.9rem)!important;font-weight:650!important;letter-spacing:-.03em!important}
+html[data-commons] :is(.hero,.hero-card,.pagehead) :is(.eyebrow,.section-kicker){color:var(--pc-accent)!important}
+html[data-commons] :is(.hero,.hero-card)::before,html[data-commons] :is(.hero,.hero-card)::after{display:none!important}
+html[data-commons] :is(.sidebar,.portfolio-nav){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border-color:var(--pc-line)!important;box-shadow:none!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand-copy,.brand,.nav,.group,.sidebar-title,.nav-btn,.nav button,.sidebar-footer,.side-footer,.portfolio-nav__link,.portfolio-nav__brand-copy,.portfolio-nav__brand-text,.portfolio-nav__brand-subtitle){color:var(--pc-ink)!important;text-shadow:none!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand-copy span,.brand small,.side-footer small,.sidebar-footer small,.group,.portfolio-nav__brand-subtitle){color:var(--pc-muted)!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand-copy strong,.brand strong,.sidebar-footer strong,.sidebar-footer span){color:var(--pc-ink)!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.nav-btn.active,.nav button.active,.portfolio-nav__link.is-active){background:var(--pc-tint)!important;color:var(--pc-accent)!important;box-shadow:inset 3px 0 var(--pc-accent)!important;border-radius:8px!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.nav-btn,.nav button,.portfolio-nav__link):hover{background:var(--pc-tint)!important;color:var(--pc-accent)!important}
+html[data-commons] .sidebar :is(.local-card,.privacy-card,.user-card){background:var(--pc-tint)!important;color:var(--pc-ink)!important;border-color:var(--pc-line)!important}
+html[data-commons] :is(.sidebar,.portfolio-nav) :is(.brand,.portfolio-nav__brand){background:transparent!important;color:var(--pc-ink)!important}
+html[data-commons] .portfolio-nav__links{background:var(--pc-surface)!important;color:var(--pc-ink)!important}
+html[data-commons=dilution] :is(.portfolio-nav,.top-controls){--white:var(--pc-ink);--green-950:var(--pc-ink);--green-900:var(--pc-ink)}
+html[data-commons=dilution] :is(.portfolio-nav__toggle,.header-icon-button,.header-action-button,.header-utility-button,.workflow-status-pill){background:var(--pc-surface)!important;color:var(--pc-ink)!important;border:1px solid var(--pc-line)!important;border-radius:8px!important;box-shadow:none!important}
+html[data-commons=dilution] .portfolio-nav__number{background:var(--pc-tint)!important;color:var(--pc-accent)!important}
+html[data-commons=dilution] .portfolio-nav__toggle-lines,html[data-commons=dilution] .portfolio-nav__toggle-lines:before,html[data-commons=dilution] .portfolio-nav__toggle-lines:after{background:var(--pc-ink)!important}
+html[data-commons=dilution] .portfolio-nav__link .portfolio-nav__number{display:none!important}
+html[data-commons=dilution] .portfolio-nav__brand-subtitle{display:none!important}
+html[data-commons=cost] .commons-currency{display:flex;align-items:center;gap:6px;color:var(--pc-muted);font-size:.77rem;white-space:nowrap}
+html[data-commons=cost] .commons-currency select{width:auto;min-width:76px;padding:7px;min-height:36px}
+html[data-commons=cost] .sidebar .brand,html[data-commons=metadata] .sidebar .brand{margin-bottom:8px;border-bottom:1px solid var(--pc-line);padding-bottom:10px}
+html[data-commons=metadata] .sidebar .user-card{display:none!important}
+html[data-commons=metadata] .hero-card :is(.hero-symbol){background:var(--pc-tint)!important;color:var(--pc-accent)!important}
+html[data-commons=gant] header{background:var(--pc-surface)!important;color:var(--pc-ink)!important;border-bottom:1px solid var(--pc-line)!important}
+html[data-commons=gant] header :is(h1,span,small){color:var(--pc-ink)!important}
+html[data-commons=gant] #tabs{margin-block:12px!important}
+html[data-commons=gant] #tabs button{white-space:normal!important}
+html[data-commons=delay] .hero-top>div:first-child{display:none!important}
+html[data-commons=delay] .hero-top{display:none!important}
+html[data-commons=delay] .hero .toolbar{padding:0!important;border:none!important;background:transparent!important}
+html[data-commons=delay] .hero{padding:16px!important}
+html[data-commons=delay] .hero .summary-card{background:var(--pc-tint)!important;color:var(--pc-ink)!important;box-shadow:none!important}
+html[data-commons=delay] .hero .summary-card span{color:var(--pc-muted)!important}
+html[data-commons] :is(.sidebar,.topbar) :is(.btn,.button,.iconbtn,.icon-btn){color:var(--pc-ink)!important;background:var(--pc-surface)!important;border-color:var(--pc-line)!important}
+html[data-commons] :is(.sidebar,.topbar) :is(.btn.primary,.button.primary){background:var(--pc-accent)!important;color:var(--pc-on-accent)!important;border-color:var(--pc-accent)!important}
+@media(max-width:720px){
+  html[data-commons] :is(.hero,.hero-card,.panel,.card){border-radius:10px!important}
+  html[data-commons=cost] .topbar-actions{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  html[data-commons=cost] .commons-currency span{display:none}
+  html[data-commons=delay] .hero{padding:10px!important}
+}
+
+html[data-commons] .sidebar :is(.brand-copy strong,.brand strong,.sidebar-footer strong,.sidebar-footer span,.nav-icon){color:var(--pc-ink)!important}
+html[data-commons] .sidebar .nav-btn.active .nav-icon{color:var(--pc-accent)!important}

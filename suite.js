@@ -310,3 +310,113 @@ function nextOverdue(r,today=new Date().toISOString().slice(0,10)){return r.filt
 suiteRenderers.next=()=>sRecordView('next',nextFields,['title','org','deadline','status','fit'],{summary:r=>kv([sSummary(r.length,'Opportunités','Opportunities'),sSummary(r.filter(x=>x.status==='sent'||x.status==='interview').length,'Candidatures actives','Active applications'),sSummary(nextOverdue(r).length,'Échéances dépassées à examiner','Past deadlines to review')]),notice:L('Suivi local des opportunités saisies manuellement. Aucun envoi de candidature ni recherche automatique.','Local tracker for manually entered opportunities. No application submission or automatic search.')});
 function nextCompare(){let rows=sStore('next',[]).slice().sort((a,b)=>(b.fit-a.fit)||(a.deadline||'9999').localeCompare(b.deadline||'9999'));renderA(panel(L('Matrice de comparaison','Comparison matrix'),note(L('L’adéquation est auto-évaluée ; le classement n’est pas une recommandation.','Fit is self-assessed; ranking is not a recommendation.'))+table([L('Opportunité','Opportunity'),L('Adéquation','Fit'),L('Échéance','Deadline'),L('Preuves','Evidence'),L('Action','Action')],rows.map(r=>[esc(r.title),esc(r.fit)+'/10',esc(r.deadline||'—'),esc(r.evidence),esc(r.action)]))+actions(ab('CSV','csv'))));aEvent('csv',()=>csvDownload('phdnext-comparison',['title','fit','deadline','evidence','action'],rows.map(r=>[r.title,r.fit,r.deadline,r.evidence,r.action])))}
 sAdd('next','Transition professionnelle','Career transition','Comparer les opportunités et valoriser les compétences.','Compare opportunities and document skills.',[['compare','Comparateur','Comparison'],['skills','Portefeuille de compétences','Skills portfolio'],['application','Dossier de candidature','Application package']],{compare:nextCompare,skills:()=>sAdvancedDoc('next',[sArea('research','Compétences scientifiques et méthodologiques','Scientific and methodological skills'),sArea('technical','Code, statistiques, instrumentation','Code, statistics, instrumentation'),sArea('communication','Enseignement, communication, encadrement','Teaching, communication, supervision'),sArea('evidence','Preuves, livrables et résultats','Evidence, outputs and outcomes'),sArea('development','Compétences à développer','Skills to develop')],L('Portefeuille de compétences','Skills portfolio'),L('Documentez les preuves concrètes plutôt que des auto-évaluations isolées.','Document concrete evidence rather than isolated self-assessments.')),application:()=>sAdvancedDoc('next',[sText('target','Opportunité cible','Target opportunity'),sArea('fit','Adéquation avec le poste','Role fit'),sArea('cv','CV et réalisations pertinentes','CV and relevant achievements'),sArea('letter','Lettre de motivation','Cover letter'),sArea('refs','Références et pièces demandées','References and requested documents'),sArea('interview','Préparation à l’entretien','Interview preparation')],L('Dossier de candidature','Application package'),L('Brouillon local, aucune candidature n’est envoyée.','Local draft; no application is sent.'))});
+
+// V0.6 - operational views for the nine newer native modules (PowerLab unchanged).
+// Computations use existing records without changing their schema or their contents.
+function sExtend(id, key, fr, en, view) {
+  const prior=advFunctions[id];
+  plusTabs[id].push([key,fr,en]);
+  advFunctions[id]=()=>plusView[id]===key?view():prior();
+}
+function sReport(title, headers, rows, summary, filename, intro='') {
+  renderA(panel(title,(intro?note(intro):'')+(summary?.length?kv(summary):'')+
+    (rows.length?table(headers,rows.map(r=>r.map(esc))):note(L('Aucune donnée à afficher.','No data to display.')))+
+    actions(ab(L('Exporter CSV','Export CSV'),'csv'))));
+  aEvent('csv',()=>csvDownload(filename,headers,rows));
+}
+function sCounts(values) {
+  let m=new Map(); for(const value of values)if(value)m.set(value,(m.get(value)||0)+1);
+  return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+function sLocalDay(now=new Date()) {
+  const p=n=>String(n).padStart(2,'0');return now.getFullYear()+'-'+p(now.getMonth()+1)+'-'+p(now.getDate());
+}
+function sDays(from,to) {
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(from||'')||!/^\d{4}-\d{2}-\d{2}$/.test(to||''))return null;
+  let a=Date.parse(from+'T00:00:00Z'),b=Date.parse(to+'T00:00:00Z');
+  return Number.isFinite(a)&&Number.isFinite(b)?Math.round((b-a)/86400000):null;
+}
+function sDeadlineRows(rows, today, field, include) {
+  return rows.filter(x=>include(x)&&sDays(today,x[field])!==null).map(x=>({...x,days:sDays(today,x[field])})).sort((a,b)=>a.days-b.days||String(a.title).localeCompare(String(b.title)));
+}
+function sDeadlineLabel(days) {
+  return days<0?L('Dépassée','Overdue'):days===0?L('Aujourd’hui','Today'):days<=7?L('Cette semaine','This week'):days<=30?L('Dans les 30 jours','Within 30 days'):L('Ultérieure','Later');
+}
+function bibCoverage(rows) {
+  const tags=sCounts(rows.flatMap(r=>[...new Set(String(r.tags||'').split(/[;,]/).map(t=>t.trim().toLowerCase()).filter(Boolean))]));
+  const years=sCounts(rows.map(r=>/^\d{4}$/.test(r.year)?r.year:'')).sort((a,b)=>b[0].localeCompare(a[0]));
+  const fields=['doi','question','method','results','limits'];
+  return {tags,years,missing:fields.map(k=>[k,rows.filter(r=>!String(r[k]||'').trim()).length])};
+}
+sExtend('biblio','coverage','Couverture documentaire','Literature coverage',()=>{
+  let rows=sStore('biblio',[]),c=bibCoverage(rows);
+  sReport(L('Couverture du corpus','Corpus coverage'),[L('Indicateur','Indicator'),L('Valeur','Value'),L('Références','References')],
+    [...c.tags.map(([k,n])=>[L('Mot-clé','Keyword'),k,n]),...c.years.map(([k,n])=>[L('Année','Year'),k,n]),...c.missing.map(([k,n])=>[L('Champ non renseigné','Missing field'),L(bibFields.find(f=>f.k===k).fr,bibFields.find(f=>f.k===k).en),n])],
+    [sSummary(rows.length,'Références','References'),sSummary(c.tags.length,'Mots-clés distincts','Distinct keywords')],'bibliolab-coverage',
+    L('Les indicateurs décrivent le corpus enregistré, sans estimer son exhaustivité scientifique.','Indicators describe the saved corpus, not its scientific completeness.'));
+});
+sExtend('prereg','completeness','Matrice des décisions','Decision matrix',()=>{
+  let v=sStore('prereg',{}),r=preFields.map(f=>[L(f.fr,f.en),String(v[f.k]||'').trim()?L('Renseigné','Documented'):L('À renseigner','To document'),String(v[f.k]||'')]);
+  sReport(L('Matrice des décisions préspécifiées','Prespecified decision matrix'),[L('Rubrique','Section'),L('État','Status'),L('Décision enregistrée','Saved decision')],r,
+    [sSummary(r.filter(x=>x[2].trim()).length+'/'+r.length,'Rubriques renseignées','Documented sections')],'prereglab-decisions',
+    L('Fondé sur le plan enregistré, sans valider le contenu ni constituer un dépôt.','Based on the saved plan; does not validate content or constitute registration.'));
+});
+function dlFrequency(d,column) {
+  if(!d)return [];
+  const i=d.head.indexOf(column);if(i<0)throw Error('Unknown column');
+  const counts=new Map();
+  for(const row of d.rows){const key=String(row[i]??'');counts.set(key,(counts.get(key)||0)+1)}
+  return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+sExtend('datawork','frequency','Fréquences','Frequencies',()=>{
+  const d=suiteMemory.datawork?.work;
+  if(!d){renderA(panel(L('Distribution empirique','Empirical distribution'),note(L('Chargez un tableau dans l’espace principal.','Load a table in the main workspace.'))));return}
+  const mem=suiteMemory.dlFrequency??={},col=d.head.includes(mem.col)?mem.col:d.head[0];
+  const r=dlFrequency(d,col),rows=r.slice(0,100).map(([v,n])=>[v===''?L('(vide)','(blank)'):v,n,fmt(100*n/Math.max(1,d.rows.length))+' %']);
+  const opts=d.head.map(v=>'<option value="'+esc(v)+'"'+(v===col?' selected':'')+'>'+esc(v)+'</option>').join('');
+  renderA(panel(L('Distribution empirique','Empirical distribution'),field(L('Colonne','Column'),'<select id="dl-frequency-col">'+opts+'</select>')+kv([sSummary(r.length,'Valeurs distinctes','Distinct values'),sSummary(d.rows.length,'Observations','Observations')])+table([L('Valeur','Value'),L('Effectif','Count'),L('Part','Share')],rows.map(x=>x.map(esc)))+(r.length>100?note(L('100 valeurs affichées ; export complet.','100 displayed values; complete export.')):'')+actions(ab('CSV','csv'))));
+  on('#dl-frequency-col','change',e=>{mem.col=e.target.value;advFunctions.datawork()});
+  aEvent('csv',()=>csvDownload('datalab-frequencies',['value','count','proportion'],r.map(([v,n])=>[v,n,n/Math.max(1,d.rows.length)])));
+});
+sExtend('pilot','deadlines','Échéances prioritaires','Priority deadlines',()=>{
+  const rows=sStore('pilot',[]),r=sDeadlineRows(rows,sLocalDay(),'end',x=>x.status!=='done');
+  sReport(L('Jalons à terminer','Unfinished milestones'),[L('Jalon','Milestone'),L('Échéance','Deadline'),L('Jours restants','Days remaining'),L('Priorité temporelle','Time priority'),L('Avancement (%)','Progress (%)')],
+    r.map(x=>[x.title,x.end,x.days,sDeadlineLabel(x.days),x.progress]),[sSummary(r.filter(x=>x.days<0).length,'En retard','Overdue'),sSummary(r.filter(x=>x.days>=0&&x.days<=7).length,'À 7 jours','Within 7 days')],'thesepilot-deadlines');
+});
+sExtend('journal','followup','Suivi des actions','Action follow-up',()=>{
+  const rows=sStore('journal',[]),r=rows.filter(x=>String(x.next||'').trim()).sort((a,b)=>String(b.day).localeCompare(String(a.day)));
+  sReport(L('Actions consignées','Recorded actions'),[L('Date','Date'),L('Projet','Project'),L('Version','Version'),L('Action prévue','Next action'),L('Fichiers / preuve','Files / evidence')],
+    r.map(x=>[x.day,x.project,x.version,x.next,x.files]),[sSummary(r.length,'Entrées avec suivi','Entries with follow-up'),sSummary(new Set(r.map(x=>x.project)).size,'Projets','Projects')],'labjournal-followup',
+    L('Les actions proviennent du carnet enregistré ; leur réalisation n’est pas présumée.','Actions come from the saved notebook; completion is not inferred.'));
+});
+function articlePace(v,today) {
+  const written=['intro','method','results','discussion'].reduce((n,k)=>n+wordCount(v[k]),0);
+  const target=Number(v.words),remaining=Number.isFinite(target)&&target>0?Math.max(0,target-written):null;
+  const days=sDays(today,v.deadline);return {written,remaining,days,perDay:remaining===null||days===null||days<0?null:Math.ceil(remaining/(days+1))};
+}
+sExtend('article','pace','Cadence de rédaction','Writing pace',()=>{
+  const r=articlePace(sStore('article',{}),sLocalDay());
+  sReport(L('Plan de rédaction à échéance','Deadline-based writing plan'),[L('Indicateur','Metric'),L('Valeur','Value')],
+    [[L('Mots rédigés','Words written'),r.written],[L('Mots restants','Words remaining'),r.remaining??'–'],[L('Jours avant échéance','Days until deadline'),r.days??'–'],[L('Mots par jour (aujourd’hui inclus)','Words per day (including today)'),r.perDay??'–']],null,'articlelab-writing-pace',
+    L('Enregistrez une date cible et un objectif de mots dans le manuscrit. La cadence est arithmétique, non une évaluation de la qualité.','Save a target date and word target in the manuscript. Pace is arithmetic, not an assessment of quality.'));
+});
+function defenseBudget(rows,limit) {
+  let total=rows.reduce((n,x)=>n+(Number(x.minutes)||0),0),elapsed=0;
+  return {total,remaining:limit-total,rows:rows.slice().sort((a,b)=>Number(a.order)-Number(b.order)).map(x=>{const start=elapsed;elapsed+=Number(x.minutes)||0;return [x.title,start,elapsed,Number(x.minutes)||0]})};
+}
+sExtend('defense','budget','Budget de présentation','Presentation budget',()=>sAdvancedCalc('defenseBudget',L('Durée cible','Target duration'),[sNum('limit','Durée maximale (min)','Maximum duration (min)',1,240,1,'30')],{limit:'30'},v=>{
+  const limit=Number(v.limit);if(!Number.isFinite(limit)||limit<1||limit>240)throw Error(L('Durée invalide.','Invalid duration.'));
+  const d=defenseBudget(sStore('defense',[]),limit);
+  return kv([sSummary(fmt(d.total),'Minutes prévues','Planned minutes'),sSummary(fmt(d.remaining),'Marge (min)','Margin (min)')])+(d.remaining<0?note(L('Le plan dépasse la durée cible.','The plan exceeds the target duration.'),'warning'):'')+table([L('Section','Section'),L('Début (min)','Start (min)'),L('Fin (min)','End (min)'),L('Durée (min)','Duration (min)')],d.rows.map(r=>r.map(esc)));
+},'defenselab-budget.txt'));
+sExtend('teach','goal','Objectif horaire','Teaching target',()=>sAdvancedCalc('teachGoal',L('Objectif sur une période','Period target'),[sDate('from','Début','Start'),sDate('to','Fin','End'),sNum('goal','Objectif comptabilisé (h)','Counted target (h)',0,1000,.25,'64')],{goal:'64'},v=>{
+  const goal=Number(v.goal);if(!Number.isFinite(goal)||goal<0||goal>1000||v.from&&v.to&&v.from>v.to)throw Error(L('Paramètres invalides.','Invalid parameters.'));
+  const r=teachTotals(sStore('teach',[]).filter(x=>(!v.from||x.day>=v.from)&&(!v.to||x.day<=v.to)));
+  return kv([sSummary(fmt(r.counted),'Heures comptabilisées','Counted hours'),sSummary(fmt(r.plannedCounted),'Prévues','Planned'),sSummary(fmt(Math.max(0,goal-r.counted)),'Restantes','Remaining'),sSummary(fmt(r.counted+r.plannedCounted-goal),'Écart prévisionnel','Forecast difference')])+note(L('Les coefficients sont ceux renseignés dans le registre.','Multipliers are those entered in the register.'));
+},'teachlab-target.txt'));
+sExtend('next','calendar','Calendrier des candidatures','Application calendar',()=>{
+  const r=sDeadlineRows(sStore('next',[]),sLocalDay(),'deadline',x=>['watch','prepare'].includes(x.status));
+  sReport(L('Candidatures à préparer','Applications to prepare'),[L('Opportunité','Opportunity'),L('Organisme','Organisation'),L('Échéance','Deadline'),L('Jours restants','Days remaining'),L('Prochaine action','Next action')],
+    r.map(x=>[x.title,x.org,x.deadline,x.days,x.action]),[sSummary(r.filter(x=>x.days<0).length,'Dépassées','Overdue'),sSummary(r.filter(x=>x.days>=0&&x.days<=7).length,'À 7 jours','Within 7 days')],'phdnext-calendar',
+    L('Les dates sont triées par échéance, sans classement de la pertinence des postes.','Dates are sorted by deadline, not by suitability of roles.'));
+});

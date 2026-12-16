@@ -9,7 +9,7 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <title>CostLab Calculator</title>
   <link rel="stylesheet" href="styles.css" />
-<link rel="stylesheet" href="../commons-theme.css?v=0.5.3"><script src="../commons-bridge.js?v=0.5.3"></script></head>
+<link rel="stylesheet" href="../commons-theme.css?v=0.6.0"><script src="../commons-bridge.js?v=0.5.3"></script></head>
 <body>
 <div class="app">
   <aside class="sidebar" id="sidebar">
@@ -33,20 +33,20 @@
       <div class="group" data-i18n="navTools">Outils</div>
       <button data-page="reports">▤ <span data-i18n="reports">Rapports</span></button>
       <button data-page="data">⇩ <span data-i18n="data">Données</span></button>
-      <button data-page="settings">⚙ <span data-i18n="settings">Personnalisation</span></button>
+      <button data-page="settings" data-commons-global-control hidden inert>⚙ <span data-i18n="settings">Personnalisation</span></button>
     </nav>
-    <div class="side-footer"><button class="btn" id="installBtn" hidden data-i18n="install">Installer l'application</button><small class="muted">Local-first · MIT · PWA</small></div>
+    <div class="side-footer"><button class="btn" id="collapseSidebar" type="button" data-pc-collapse>Replier le menu</button><button class="btn" id="installBtn" hidden data-i18n="install" data-commons-global-control hidden inert>Installer l'application</button><small class="muted">Local-first · MIT · PWA</small></div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <button class="iconbtn mobile-menu" id="mobileMenu" aria-label="Menu">☰</button>
       <select id="studySelector" class="study-switch" aria-label="Étude active"></select>
-      <div class="topbar-actions">
-        <a class="btn small primary" id="windowsDownloadBtn" href="#" hidden rel="noopener"><span data-i18n="windowsDownload">Télécharger Windows</span></a>
+      <div class="topbar-actions"><label class="commons-currency"><span data-pc-currency>Devise</span><select id="setCurrency"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="CHF">CHF</option><option value="CAD">CAD ($)</option></select></label>
+        <a class="btn small primary" id="windowsDownloadBtn" href="#" hidden rel="noopener" data-commons-global-control hidden inert><span data-i18n="windowsDownload">Télécharger Windows</span></a>
         <button class="btn small" id="quickAddStudy">+ <span data-i18n="study">Étude</span></button>
         <button class="iconbtn" id="langBtn" data-commons-language-control hidden inert title="Français / English">FR</button>
-        <button class="iconbtn" id="themeBtn" title="Thème">◐</button>
+        <button class="iconbtn" id="themeBtn" title="Thème" data-commons-global-control hidden inert>◐</button>
       </div>
     </header>
 
@@ -141,7 +141,7 @@
         </div>
       </section>
 
-      <section class="page" id="page-settings">
+      <section class="page" id="page-settings" data-commons-global-control hidden inert>
         <div class="pagehead"><div><h1 data-i18n="settings">Personnalisation</h1><p>Interface inspirée de la DA du Portfolio, avec réglages d'accessibilité persistants.</p></div></div>
         <div class="settings-grid">
           <div class="setting"><label>Thème<select id="setTheme"><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
@@ -151,8 +151,8 @@
           <div class="setting"><label><input id="setContrast" type="checkbox" style="width:auto"> Contraste élevé</label></div>
           <div class="setting"><label><input id="setDyslexia" type="checkbox" style="width:auto"> Police facilitant la lecture</label></div>
           <div class="setting"><label><input id="setMotion" type="checkbox" style="width:auto"> Réduire les animations</label></div>
-          <div class="setting"><label>Devise<select id="setCurrency"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="CHF">CHF</option><option value="CAD">CAD ($)</option></select></label></div>
-          <div class="setting"><button class="btn" id="collapseSidebar">Replier / déplier le menu</button></div>
+          <div class="setting"><label>Devise</label></div>
+          <div class="setting"></div>
         </div>
       </section>
     </div>
@@ -196,5 +196,5 @@
 <script src="app-core.js"></script>
 <script src="app-render.js"></script>
 <script src="app-actions.js"></script>
-<script>window.commonsApplyPrefs(p=>{const changed=state.settings.lang!==p.lang;Object.assign(state.settings,{lang:p.lang,theme:p.resolvedTheme,contrast:!!p.highContrast,dyslexia:!!p.dyslexia,motion:!!p.reduceMotion,scale:p.largeText?'1.2':'1'});if(changed)renderAll();else applySettings();});</script></body>
+<script>window.commonsApplyPrefs(p=>{document.querySelector('[data-pc-currency]').textContent=p.lang==='en'?'Currency':'Devise';document.querySelector('[data-pc-collapse]').textContent=p.lang==='en'?'Toggle menu':'Replier / déplier le menu';const changed=state.settings.lang!==p.lang;Object.assign(state.settings,{lang:p.lang,theme:p.resolvedTheme,contrast:!!p.highContrast,dyslexia:!!p.dyslexia,motion:!!p.reduceMotion,scale:p.largeText?'1.2':'1'});if(changed)renderAll();else applySettings();});</script></body>
 </html>

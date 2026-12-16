@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.v05.svg">
   <link rel="stylesheet" href="style.v05.css">
   <style id="commons-identity">
+#customize,#preferences{display:none!important}
 /* PhD Commons — identité du module Vivre le doctorat. Les couleurs de gravité
    restent indépendantes de la palette d'interface. */
 :root{
@@ -161,13 +162,13 @@ html[data-theme=dark][data-contrast=true]{
         <a href="#echelle" data-i18n="navScale">Violentomètre</a>
         <a href="#ressources" data-i18n="navHelp">Ressources</a>
       </nav>
-      <button id="customize" class="customize" type="button" aria-haspopup="dialog" aria-controls="preferences" aria-expanded="false">
+      <button id="customize" class="customize" type="button" aria-haspopup="dialog" aria-controls="preferences" aria-expanded="false" data-commons-global-control hidden inert>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="17" r="2" fill="var(--surface)"/></svg>
         <span data-i18n="customize">Personnalisation</span>
       </button>
     </div>
   </header>
-  <dialog id="preferences" aria-labelledby="pref-title">
+  <dialog hidden inert id="preferences" aria-labelledby="pref-title">
     <div class="pref-heading"><h2 id="pref-title" data-i18n="customize">Personnalisation</h2><button id="close-pref" class="close" type="button" data-i18n-aria="close" aria-label="Fermer">×</button></div>
     <div class="pref-block">
       <h3 data-i18n="language">Langue</h3>

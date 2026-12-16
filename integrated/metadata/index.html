@@ -699,7 +699,7 @@ h2::before{color:var(--mx-green)!important}
 }
 
 </style>
-<link rel="stylesheet" href="../commons-theme.css?v=0.5.3"><script src="../commons-bridge.js?v=0.5.3"></script></head>
+<link rel="stylesheet" href="../commons-theme.css?v=0.6.0"><script src="../commons-bridge.js?v=0.5.3"></script></head>
 <body>
 <div class="app">
   <aside class="sidebar">
@@ -721,7 +721,7 @@ h2::before{color:var(--mx-green)!important}
       <button class="nav-btn" data-page="privacy"><span class="nav-icon">⚿</span><span data-i18n="navPrivacy">Confidentialité</span></button>
       <button class="nav-btn" data-page="batch"><span class="nav-icon">▦</span><span data-i18n="navBatch">Traitement par lot</span></button>
       <button class="nav-btn" data-page="history"><span class="nav-icon">↺</span><span data-i18n="navHistory">Historique</span></button>
-      <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span data-i18n="navSettings">Paramètres</span></button>
+      <button class="nav-btn" data-page="settings" data-commons-global-control hidden inert><span class="nav-icon">⚙</span><span data-i18n="navSettings">Paramètres</span></button>
       <button class="nav-btn" data-page="about"><span class="nav-icon">i</span><span data-i18n="navAbout">À propos</span></button>
     </nav>
 
@@ -944,7 +944,7 @@ h2::before{color:var(--mx-green)!important}
         <div class="card"><div id="historyList" class="history-list"></div></div>
       </section>
 
-      <section class="page" id="page-settings">
+      <section class="page" id="page-settings" data-commons-global-control hidden inert>
         <div class="section-head">
           <div>
             <h2 data-i18n="settingsTitle">Paramètres</h2>

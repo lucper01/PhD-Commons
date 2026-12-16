@@ -3510,7 +3510,7 @@ body.dark-mode .onboarding-language-label {
 }
 
 </style>
-<link rel="stylesheet" href="../commons-theme.css?v=0.5.3"><script src="../commons-bridge.js?v=0.5.3"></script></head>
+<link rel="stylesheet" href="../commons-theme.css?v=0.6.0"><script src="../commons-bridge.js?v=0.5.3"></script></head>
 
 <body>
   <a class="skip-link" href="#main" data-i18n="skipLink">Aller au contenu</a>
@@ -3711,7 +3711,7 @@ body.dark-mode .onboarding-language-label {
             <span class="guide-trigger__label" data-i18n="guide">Guide</span>
           </button>
 
-          <div class="customization-trigger-group">
+          <div class="customization-trigger-group" data-commons-global-control hidden inert>
             <button type="button" class="customization-trigger header-utility-button" id="customization-trigger" aria-controls="customization-panel" aria-expanded="false" data-i18n-aria="customizationAria">
               <span class="gear" aria-hidden="true">⚙</span>
               <span class="trigger-label" data-i18n="customize">Personnalisation</span>
@@ -4006,7 +4006,7 @@ body.dark-mode .onboarding-language-label {
       <button class="mobile-sheet-action" type="button" data-mobile-command="undo"><span aria-hidden="true">↶</span><span data-i18n="undo">Annuler</span></button>
       <button class="mobile-sheet-action" type="button" data-mobile-command="redo"><span aria-hidden="true">↷</span><span data-i18n="redo">Rétablir</span></button>
       <button class="mobile-sheet-action" type="button" data-mobile-command="guide"><span aria-hidden="true">?</span><span data-i18n="guide">Guide</span></button>
-      <button class="mobile-sheet-action" type="button" data-mobile-command="customize"><span aria-hidden="true">⚙</span><span data-i18n="customize">Personnalisation</span></button>
+      <button class="mobile-sheet-action" type="button" data-mobile-command="customize" data-commons-global-control hidden inert><span aria-hidden="true">⚙</span><span data-i18n="customize">Personnalisation</span></button>
       <button class="mobile-sheet-action mobile-sheet-action--danger" type="button" data-mobile-command="reset"><span aria-hidden="true">↺</span><span data-i18n="reset">Réinitialiser</span></button>
     </div>
   </section>
@@ -4975,6 +4975,7 @@ body.dark-mode .onboarding-language-label {
     applyAccessibility();
   }
   function openCustomization() {
+    if (document.documentElement.dataset.commons) return;
     elements.customizationPanel.hidden = false;
     elements.customizationBackdrop.hidden = false;
     elements.customizationTrigger.setAttribute("aria-expanded", "true");
@@ -5521,7 +5522,7 @@ body.dark-mode .onboarding-language-label {
   }
   function renderCommandList(query) {
     const needle = String(query || "").trim().toLowerCase();
-    const commands = commandDefinitions().filter(([, key]) => t(key).toLowerCase().includes(needle));
+    const commands = commandDefinitions().filter(([id, key]) => id !== "customize" && t(key).toLowerCase().includes(needle));
     elements.commandList.innerHTML = commands.length
       ? commands.map(([id, key]) => `<button type="button" data-palette-command="${id}"><span>${escapeHtml(t(key))}</span><span aria-hidden="true">↵</span></button>`).join("")
       : `<p class="field-note">${escapeHtml(t("commandNoResult"))}</p>`;

@@ -24,3 +24,15 @@ for(const i of manifest.icons){let b=fs.readFileSync(path.join(root,i.src));asse
 const sw=read('sw.js');const precache=JSON.parse(sw.match(/const ASSETS=([\s\S]*?);\nconst OPTIONAL_LIBS/)[1]);for(const a of precache){let f=a.split('?')[0];if(f==='./')continue;assert.ok(fs.existsSync(path.join(root,f)),a)}
 assert.ok(sw.includes("k.startsWith(PREFIX)"));assert.ok(sw.includes("!u.href.startsWith(scope)"));assert.ok(read('index.html').includes('manifest.webmanifest'));assert.ok(read('pwa.js').includes('beforeinstallprompt'));
 console.log('PASS: global language control, empty Gantt default, optional doctoral template, installation manifest, PNG icon dimensions, offline assets and scope isolation.');
+const theme=read('integrated/commons-theme.css');
+assert.ok(theme.includes('[data-commons-global-control] {display:none!important}'));
+assert.ok(read('integrated/dilution/index.html').includes('customization-trigger-group" data-commons-global-control hidden inert'));
+assert.ok(read('integrated/cost/index.html').includes('data-page="settings" data-commons-global-control hidden inert'));
+assert.ok(read('integrated/cost/index.html').includes('class="commons-currency"'));
+assert.ok(read('integrated/metadata/index.html').includes('data-page="settings" data-commons-global-control hidden inert'));
+assert.ok(read('integrated/delay/index.html').match(/id="themeBtn"[^>]+data-commons-global-control hidden inert/));
+assert.ok(gant.includes("localized('Options du diagramme','Chart options')"));
+assert.ok(!gant.includes("p.uiMode=v;render()"));
+assert.ok(read('violent/index.html').match(/id="customize"[^>]+data-commons-global-control hidden inert/));
+assert.ok(sw.includes('phdc-shell-v0.6.0'));
+console.log('PASS: centralized visual preferences, currency and chart-specific options retained, cache revision.');

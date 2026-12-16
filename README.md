@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.5.4, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.6.0, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -114,3 +114,12 @@ Correction du fond de la navigation Dilution, du détail de concentration et du 
 ## V0.5.4 - PowerLab
 
 Trois objectifs distincts : effectif a priori (effectif analysable et recrutement par groupe après attrition), puissance à effectif fixé et effet minimal détectable. Neuf tests : t indépendant (allocation inégale possible), t apparié, t à un échantillon, Pearson (approximation Fisher z), ANOVA inter-sujets équilibrée et intra-sujets à un facteur sous symétrie composée (sphéricité), chi carré (approximation asymptotique), régression multiple (F global à plan fixé) et deux proportions indépendantes (approximation arcsinus). Les tailles d’effet peuvent être converties à partir de paramètres bruts pour les tests concernés. Les hypothèses et limites sont affichées, les plans plus complexes nécessitent une simulation. Tests numériques avec références SciPy, vérification des inversions d’effectif et rendus FR/EN.
+
+
+## V0.6.0 - nouveaux ateliers et interface commune
+
+Neuf nouveaux ateliers complètent les modules introduits en V0.4 : BiblioLab (couverture du corpus et champs non renseignés), PreRegLab (matrice des décisions enregistrées), DataLab (fréquences et proportions par colonne), ThèsePilot (échéances des jalons), LabJournal (suivi des actions consignées), ArticleLab (cadence de rédaction), DefenseLab (budget de présentation), TeachLab (objectif d'heures comptabilisées), PhDNext (calendrier des candidatures). Les vues exploitent les documents ou registres existants en lecture seule ; les calculs de scénario restent en mémoire. Aucun changement de schéma ni migration destructive.
+
+Les cinq applications intégrées utilisent des surfaces, une navigation et des composants Commons, sans commandes locales de thème, langue, accessibilité ou installation. ViolenThèse adopte également la personnalisation exclusivement globale. Les options métier restent accessibles : notamment devise CostLab, design du diagramme et des exports GantThesis, paramètres de préparation de Dilution Calculator, gestion de projets et fichiers. Les dépôts autonomes ne sont pas modifiés. Les caches PWA de Commons et des copies intégrées sont versionnés séparément.
+
+Tests : `node tests/render.test.js`, `node tests/advanced.test.js`, `node tests/palette.test.js`, `node tests/powerlab.test.js`, `node tests/integrations.test.js`.

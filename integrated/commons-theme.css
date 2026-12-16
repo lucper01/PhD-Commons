@@ -201,3 +201,21 @@ html[data-commons] :is(.sidebar,.topbar) :is(.btn.primary,.button.primary){backg
 
 html[data-commons] .sidebar :is(.brand-copy strong,.brand strong,.sidebar-footer strong,.sidebar-footer span,.nav-icon){color:var(--pc-ink)!important}
 html[data-commons] .sidebar .nav-btn.active .nav-icon{color:var(--pc-accent)!important}
+
+/* V0.6.1 - live visual check: restore contrast after replacing dark hero surfaces. */
+html[data-commons=gant] .hero .metrics span{background:var(--pc-tint)!important;color:var(--pc-accent)!important;border:1px solid var(--pc-line)!important;font-family:var(--pc-font)!important}
+html[data-commons=gant] #heroKicker{display:none!important}
+html[data-commons=gant] header :is(.brand-copy,.brand-name,.brand-title){color:var(--pc-ink)!important}
+html[data-commons=metadata] .hero-card .badge.neutral{color:var(--pc-accent)!important;background:var(--pc-tint)!important;border:1px solid var(--pc-line)!important;font-family:var(--pc-font)!important}
+html[data-commons=metadata] .sidebar .nav .nav-btn .nav-icon{color:var(--pc-accent)!important;background:var(--pc-tint)!important;border-color:var(--pc-line)!important;border-radius:6px!important}
+html[data-commons=metadata] .sidebar .nav .nav-btn.active .nav-icon{color:var(--pc-on-accent)!important;background:var(--pc-accent)!important}
+html[data-commons=metadata] :is(.drop-icon,.dropzone strong,.preview-empty strong,.brand-copy strong,.top-title strong){font-family:var(--pc-font)!important;text-shadow:none!important;letter-spacing:normal!important;text-transform:none!important}
+html[data-commons=metadata] .drop-icon{color:var(--pc-accent)!important;background:var(--pc-surface)!important;border-color:var(--pc-line)!important}
+html[data-commons=metadata] .hero-card .eyebrow{display:none!important}
+html[data-commons=metadata] :is(.dropzone,.sidebar) .button.primary{background:var(--pc-accent)!important;color:var(--pc-on-accent)!important;border-color:var(--pc-accent)!important}
+html[data-commons=metadata] :is(.section-head h2,.card h2,.card h3)::before{content:none!important}
+html[data-commons=cost] #page-dashboard>.pagehead .btn.primary{background:var(--pc-accent)!important;color:var(--pc-on-accent)!important;border-color:var(--pc-accent)!important}
+html[data-commons=cost] .kpi .value{font-family:var(--pc-font)!important;letter-spacing:-.035em!important;color:var(--pc-accent)!important;font-weight:750!important}
+html[data-commons=cost] .kpi::after{display:none!important}
+html[data-commons=cost] #page-dashboard>.pagehead::before{display:none!important}
+html[data-commons=dilution] .major-section-banner__title{font-family:var(--pc-font)!important;font-weight:650!important}

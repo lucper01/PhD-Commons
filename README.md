@@ -1,7 +1,7 @@
 # PhD Commons
 
 Un espace commun pour mieux vivre, pratiquer et transmettre la recherche. 
-Version 0.6.0, interface bilingue FR / EN, mobile et ordinateur.
+Version 0.6.1, interface bilingue FR / EN, mobile et ordinateur.
 
 ## 34 outils
 - **Vie doctorale :** ViolenThèse, ThèseScope, ThèseVisible, ThèseDialogue, ThèseDroits, ThèsePilot, PhDNext, GantThesis, DelayCalculator.
@@ -123,3 +123,7 @@ Neuf nouveaux ateliers complètent les modules introduits en V0.4 : BiblioLab (c
 Les cinq applications intégrées utilisent des surfaces, une navigation et des composants Commons, sans commandes locales de thème, langue, accessibilité ou installation. ViolenThèse adopte également la personnalisation exclusivement globale. Les options métier restent accessibles : notamment devise CostLab, design du diagramme et des exports GantThesis, paramètres de préparation de Dilution Calculator, gestion de projets et fichiers. Les dépôts autonomes ne sont pas modifiés. Les caches PWA de Commons et des copies intégrées sont versionnés séparément.
 
 Tests : `node tests/render.test.js`, `node tests/advanced.test.js`, `node tests/palette.test.js`, `node tests/powerlab.test.js`, `node tests/integrations.test.js`.
+
+## V0.6.1 - contrôle visuel en production
+
+Correction des contrastes du résumé GantThesis et des badges/icônes MetaData, titres bilingues et suppression des éléments d’apparence redondants.

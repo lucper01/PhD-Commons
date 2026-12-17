@@ -135,3 +135,13 @@ Actualisation des fréquences DataLab au changement de colonne ; suppression du 
 ## V0.6.3 - hiérarchie des styles
 
 Correction des sélecteurs hérités prioritaires afin que les boutons primaires, le bandeau Dilution et les indicateurs GantThesis suivent la palette commune.
+
+## V0.7.0 - espace de travail et contrôles scientifiques
+
+Le tableau de bord rassemble les dates renseignées dans ThèsePilot, ArticleLab, PhDNext, PhDPass et TeachLab. L'accès rapide (Ctrl/Cmd + K ou bouton dans l'en-tête) indexe les 34 outils, les ateliers avancés et les pages communes, avec recherche bilingue et liens directs. Les filtres d'agenda et l'export CSV portent sur les dates enregistrées, sans présumer de la réalisation des tâches.
+
+La sauvegarde complète locale JSON regroupe les enregistrements natifs, les clés des cinq copies intégrées, les préférences communes, les favoris et les accès récents. La restauration prévisualise les clés concernées et exige une confirmation ; les autres clés sont conservées et les préférences peuvent être exclues de la restauration. Le fichier est limité à 10 Mo et n'est pas chiffré. Les ateliers en mémoire, les fichiers non enregistrés et les dépôts autonomes ne sont pas inclus. Les exports séparés restent disponibles.
+
+Nouveaux ateliers : DataLab (pivot long vers large, sans écrasement des cellules dupliquées), ChronoLab (validation d'une table de codes TTL 8 bits avec 0 réservé au repos), StatCompass (bootstrap percentile reproductible de la moyenne pour observations indépendantes), BiblioLab (doublons potentiels par DOI ou titre normalisé), TeachLab (moyenne pondérée sur barème commun), ExperimentLab (audit des effectifs par condition et bloc, doublons d'essais et changements de groupe). Les calculs et audits ne modifient pas les fichiers sources. Les hypothèses et limites sont affichées.
+
+Tests : six suites Node, dont recherche bilingue, sauvegarde avec annulation des écritures en cas d'erreur, cas négatifs des nouveaux ateliers et cohérence des ressources hors ligne. Personnalisation globale inchangée et dépôts autonomes préservés.

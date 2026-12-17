@@ -334,7 +334,7 @@ function sLocalDay(now=new Date()) {
 function sDays(from,to) {
   if(!/^\d{4}-\d{2}-\d{2}$/.test(from||'')||!/^\d{4}-\d{2}-\d{2}$/.test(to||''))return null;
   let a=Date.parse(from+'T00:00:00Z'),b=Date.parse(to+'T00:00:00Z');
-  return Number.isFinite(a)&&Number.isFinite(b)?Math.round((b-a)/86400000):null;
+  return Number.isFinite(a)&&Number.isFinite(b)&&new Date(a).toISOString().slice(0,10)===from&&new Date(b).toISOString().slice(0,10)===to?Math.round((b-a)/86400000):null;
 }
 function sDeadlineRows(rows, today, field, include) {
   return rows.filter(x=>include(x)&&sDays(today,x[field])!==null).map(x=>({...x,days:sDays(today,x[field])})).sort((a,b)=>a.days-b.days||String(a.title).localeCompare(String(b.title)));
@@ -419,4 +419,96 @@ sExtend('next','calendar','Calendrier des candidatures','Application calendar',(
   sReport(L('Candidatures à préparer','Applications to prepare'),[L('Opportunité','Opportunity'),L('Organisme','Organisation'),L('Échéance','Deadline'),L('Jours restants','Days remaining'),L('Prochaine action','Next action')],
     r.map(x=>[x.title,x.org,x.deadline,x.days,x.action]),[sSummary(r.filter(x=>x.days<0).length,'Dépassées','Overdue'),sSummary(r.filter(x=>x.days>=0&&x.days<=7).length,'À 7 jours','Within 7 days')],'phdnext-calendar',
     L('Les dates sont triées par échéance, sans classement de la pertinence des postes.','Dates are sorted by deadline, not by suitability of roles.'));
+});
+
+// V0.7: non-destructive scientific utilities.
+function dlWide(d, ids, variable, value) {
+  const keys=ids.split(';').map(x=>x.trim()).filter(Boolean), cols=[...keys,variable,value];
+  if(!keys.length||new Set(cols).size!==cols.length||cols.some(k=>!d.head.includes(k)))throw Error(L('Sélectionnez des identifiants, une colonne variable et une colonne valeur distincts.','Select distinct ID, variable and value columns.'));
+  const ki=keys.map(k=>d.head.indexOf(k)),vi=d.head.indexOf(variable),xi=d.head.indexOf(value),groups=new Map(),levels=new Set();
+  for(const row of d.rows){
+    const labels=ki.map(i=>row[i]),level=row[vi];if(labels.some(x=>!x.trim())||!level.trim()||keys.includes(level))throw Error(L('Identifiant ou variable vide, ou nom de colonne en conflit.','Blank identifier or variable, or conflicting column name.'));
+    const key=JSON.stringify(labels);if(!groups.has(key))groups.set(key,{labels,values:new Map()});
+    const group=groups.get(key);if(group.values.has(level))throw Error(L('Plusieurs lignes pour le même identifiant et la même variable. Agrégez ou ajoutez un identifiant avant de continuer.','Multiple rows for the same ID and variable. Aggregate or add an identifier before continuing.'));
+    group.values.set(level,row[xi]);levels.add(level);
+    if(groups.size*(keys.length+levels.size)>200000)throw Error(L('Résultat trop volumineux.','Result too large.'));
+  }
+  return {head:[...keys,...levels],rows:[...groups.values()].map(g=>[...g.labels,...[...levels].map(k=>g.values.get(k)??'')])};
+}
+sExtend('datawork','wide','Long vers large','Long to wide',()=>{
+  const m=suiteMemory.datawork??={},d=m.work;let out=null;
+  if(!d){renderA(panel(L('Long vers large','Long to wide'),dlPreview(d)));return}
+  const opts=d.head.map(x=>[x,x,x]);
+  const fields=[sText('ids','Colonnes identifiantes (séparées par ;)','ID columns (separated by ;)'),sSelect('variable','Colonne variable','Variable column',opts),sSelect('value','Colonne valeur','Value column',opts)];
+  renderA(aFormPanel(L('Reconstituer un tableau large','Reconstruct a wide table'),fields,{ids:d.head[0],variable:d.head[1]||d.head[0],value:d.head[2]||d.head[0]},aSubmit(L('Prévisualiser','Preview')))+panel(L('Résultat non destructif','Non-destructive result'),note(L('Les combinaisons répétées sont refusées ; les cellules absentes restent vides. Les autres colonnes ne sont pas conservées.','Repeated combinations are rejected; absent cells remain blank. Other columns are not retained.'))+'<div id="wide-result">'+empty()+'</div>'+actions(ab('CSV','wide-export')+ab(L('Utiliser comme table de travail','Use as working table'),'wide-use'))));
+  const result=A().querySelector('#wide-result');
+  plusForm(v=>{out=null;try{out=dlWide(d,v.ids,v.variable,v.value);result.innerHTML=dlPreview(out)}catch(e){result.innerHTML=note(esc(e.message),'warning')}},()=>{out=null;result.innerHTML=empty()});
+  aEvent('wide-export',()=>{if(out)dlExport(out,'datalab-wide');else sToast('Prévisualisez le résultat.','Preview the result.')});
+  aEvent('wide-use',()=>{if(!out){sToast('Prévisualisez le résultat.','Preview the result.');return}m.work=out;(m.log??=[]).push('Long → wide');plusView.datawork='quality';refreshAdvanced('datawork');dlMain()});
+});
+function ttlAudit(d) {
+  const ni=d.head.indexOf('event'),ci=d.head.indexOf('code');
+  if(ni<0||ci<0||!d.rows.length||d.rows.length>255)throw Error(L('Utilisez les en-têtes event,code et 1 à 255 lignes.','Use event,code headers and 1 to 255 rows.'));
+  const names=new Map(),codes=new Map(),rows=d.rows.map(r=>({name:r[ni].trim(),code:r[ci].trim()}));
+  for(const r of rows){names.set(r.name,(names.get(r.name)||0)+1);if(/^\d+$/.test(r.code)){const c=Number(r.code);codes.set(c,(codes.get(c)||0)+1)}}
+  return rows.map(r=>{const c=Number(r.code),errors=[];if(!r.name)errors.push('name');if(names.get(r.name)>1)errors.push('duplicateName');if(!/^\d+$/.test(r.code)||!Number.isInteger(c)||c<1||c>255)errors.push('range');else if(codes.get(c)>1)errors.push('duplicateCode');return {...r,errors,binary:errors.includes('range')?'':c.toString(2).padStart(8,'0')}});
+}
+sExtend('chrono','ttl','Codes TTL 8 bits','8-bit TTL codes',()=>{
+  const draft=aDraft.ttlAudit||{raw:'event,code\nTrialStart,101\nStimulusOn,11\nStimulusOff,12\nResponse,21'};
+  let result=null,labels={name:L('Nom vide','Blank name'),duplicateName:L('Nom répété','Repeated name'),range:L('Code hors intervalle 1–255','Code outside 1–255'),duplicateCode:L('Code répété','Repeated code')};
+  renderA(aFormPanel(L('Table de correspondance des marqueurs','Marker mapping table'),[sArea('raw','CSV avec colonnes event,code (exemple fictif)','CSV with event,code columns (fictional example)',true)],draft,aSubmit(L('Vérifier','Validate')))+panel(L('Contrôle des codes','Code validation'),note(L('Convention de cet atelier : 0 réservé au repos, 1 à 255 pour les événements distincts. Ne certifie pas la compatibilité hardware, la durée de l’impulsion ou la synchronisation.','Convention for this tool: 0 reserved for idle, 1–255 for distinct events. Does not certify hardware compatibility, pulse duration or synchronisation.'))+'<div id="ttl-result">'+empty()+'</div>'+actions(ab(L('Exporter la table valide','Export valid table'),'ttl-export'))));
+  const el=A().querySelector('#ttl-result');
+  plusForm(v=>{aDraft.ttlAudit=v;result=null;try{const rows=ttlAudit(dlParse(v.raw,','));result=rows;el.innerHTML=kv([sSummary(rows.length,'Événements','Events'),sSummary(rows.filter(r=>r.errors.length).length,'Lignes à corriger','Rows to correct')])+table([L('Événement','Event'),L('Code','Code'),L('Binaire','Binary'),L('Contrôle','Check')],rows.map(r=>[r.name,r.code,r.binary,r.errors.map(k=>labels[k]).join('; ')||L('Valide','Valid')].map(esc)))}catch(e){el.innerHTML=note(esc(e.message),'warning')}},v=>{aDraft.ttlAudit=v;result=null;el.innerHTML=empty()});
+  aEvent('ttl-export',()=>{if(!result||result.some(r=>r.errors.length)){sToast('Vérifiez et corrigez la table.','Validate and correct the table.');return}csvDownload('chronolab-ttl',['event','code','binary'],result.map(r=>[r.name,Number(r.code),r.binary]))});
+});
+function bootstrapMean(values, B, seed, confidence) {
+  if(values.length<2||values.length>2000||values.some(v=>!Number.isFinite(v))||!Number.isInteger(B)||B<200||B>10000||values.length*B>5000000||!Number.isInteger(seed)||seed<0||seed>4294967295||!Number.isFinite(confidence)||confidence<50||confidence>99.9)throw Error(L('Paramètres invalides ou calcul trop volumineux (maximum 5 millions de tirages).','Invalid parameters or computation too large (maximum 5 million draws).'));
+  let state=seed>>>0;const rand=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296},n=values.length,mean=values.reduce((s,x)=>s+x/n,0),samples=[];
+  for(let b=0;b<B;b++){let sum=0;for(let i=0;i<n;i++)sum+=values[Math.floor(rand()*n)]/n;samples.push(sum)}
+  if(!Number.isFinite(mean)||samples.some(x=>!Number.isFinite(x)))throw Error(L('Valeurs numériques trop grandes.','Numerical values too large.'));
+  samples.sort((a,b)=>a-b);const q=p=>{let i=p*(B-1),lo=Math.floor(i),f=i-lo;return samples[lo]*(1-f)+samples[Math.min(lo+1,B-1)]*f},alpha=(1-confidence/100)/2;
+  return {n,mean,low:q(alpha),high:q(1-alpha),B,seed,confidence};
+}
+sExtend('stats','bootstrap','Bootstrap de la moyenne','Mean bootstrap',()=>{
+  let result=null;const draft=aDraft.meanBootstrap||{raw:'12 13 11 15 16 14',B:'2000',seed:'42',confidence:'95'};
+  renderA(aFormPanel(L('Bootstrap non paramétrique','Nonparametric bootstrap'),[sArea('raw','Valeurs numériques séparées par espaces (point décimal)','Space-delimited numeric values (decimal point)',true),sNum('B','Rééchantillonnages','Resamples',200,10000,1,'2000'),sNum('seed','Graine','Seed',0,4294967295,1,'42'),sNum('confidence','Niveau de confiance (%)','Confidence level (%)',50,99.9,.1,'95')],draft,aSubmit(L('Calculer','Calculate')))+panel(L('Intervalle percentile','Percentile interval'),note(L('Rééchantillonnage de valeurs indépendantes avec remise. Ne convient pas directement aux mesures répétées, aux données imbriquées ni aux séries temporelles. L’intervalle percentile peut être peu fiable avec de petits échantillons ou des distributions asymétriques.','Resampling independent observations with replacement. Not directly appropriate for repeated, nested or time-series data. Percentile intervals may be unreliable with small samples or skewed distributions.'))+'<div id="bootstrap-result">'+empty()+'</div>'+actions(ab(L('Exporter CSV','Export CSV'),'bootstrap-export'))));
+  const el=A().querySelector('#bootstrap-result');const nf=n=>Number(n).toPrecision(8);
+  plusForm(v=>{aDraft.meanBootstrap=v;result=null;try{const tokens=v.raw.trim().split(/\s+/);if(tokens.some(x=>!/^[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[-+]?\d+)?$/i.test(x)))throw Error(L('Saisissez des nombres séparés par des espaces.','Enter space-separated numbers.'));result=bootstrapMean(tokens.map(Number),Number(v.B),Number(v.seed),Number(v.confidence));el.innerHTML=kv([sSummary(result.n,'Observations','Observations'),sSummary(nf(result.mean),'Moyenne','Mean'),sSummary(nf(result.low),'Borne basse','Lower bound'),sSummary(nf(result.high),'Borne haute','Upper bound')])+note(esc(result.confidence+' % · B = '+result.B+' · '+L('graine','seed')+' = '+result.seed))}catch(e){el.innerHTML=note(esc(e.message),'warning')}},v=>{aDraft.meanBootstrap=v;result=null;el.innerHTML=empty()});
+  aEvent('bootstrap-export',()=>{if(result)csvDownload('statcompass-bootstrap',Object.keys(result),[Object.values(result)]);else sToast('Calculez d’abord.','Calculate first.')});
+});
+function bibDuplicateGroups(rows) {
+  const groups=new Map();
+  for(const r of rows){const title=String(r.title||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' '),doi=doiKey(r.doi);for(const [kind,key] of [['doi',doi],['title',title]])if(key){const k=kind+':'+key;if(!groups.has(k))groups.set(k,{kind,key,rows:[]});groups.get(k).rows.push(r)}}
+  return [...groups.values()].filter(g=>g.rows.length>1).sort((a,b)=>a.kind.localeCompare(b.kind)||a.key.localeCompare(b.key));
+}
+sExtend('biblio','duplicates','Doublons potentiels','Potential duplicates',()=>{
+  const groups=bibDuplicateGroups(sStore('biblio',[]));
+  sReport(L('Vérifier les références similaires','Review similar references'),[L('Critère','Criterion'),L('Groupe','Group'),L('Titre','Title'),L('Auteurs','Authors'),L('Année','Year'),L('DOI','DOI')],groups.flatMap(g=>g.rows.map(r=>[g.kind==='doi'?'DOI':L('Titre normalisé','Normalised title'),g.key,r.title,r.authors,r.year,r.doi])),[sSummary(groups.length,'Groupes à examiner','Groups to review')],'bibliolab-duplicates',L('Correspondances exactes après normalisation du DOI ou du titre. Aucun article n’est fusionné ni supprimé automatiquement.','Exact matches after DOI or title normalisation. No article is automatically merged or deleted.'));
+});
+function weightedGrades(d,max) {
+  const gi=d.head.indexOf('grade'),wi=d.head.indexOf('weight');if(gi<0||wi<0||!d.rows.length||!Number.isFinite(max)||max<=0)throw Error(L('En-têtes grade,weight et barème positif requis.','grade,weight headers and positive scale required.'));
+  let sum=0,weights=0;for(const r of d.rows){const g=Number(r[gi]),w=Number(r[wi]);if(!r[gi].trim()||!r[wi].trim()||!Number.isFinite(g)||g<0||g>max||!Number.isFinite(w)||w<=0)throw Error(L('Notes hors barème, manquantes ou coefficients non positifs.','Missing or out-of-range grades, or non-positive weights.'));sum+=g*w;weights+=w}if(!Number.isFinite(sum)||!Number.isFinite(weights))throw Error(L('Valeurs trop grandes.','Values too large.'));return {mean:sum/weights,weights,count:d.rows.length}
+}
+sExtend('teach','grades','Moyenne pondérée','Weighted grades',()=>sAdvancedCalc('teachGrades',L('Calculer une moyenne pondérée','Calculate a weighted mean'),[sArea('raw','CSV grade,weight (exemple fictif)','CSV grade,weight (fictional example)',true),sNum('max','Barème commun','Common scale',1,1000,1,'20')],{raw:'grade,weight\n12,1\n16,2',max:'20'},v=>{const r=weightedGrades(dlParse(v.raw,','),Number(v.max));return kv([sSummary(fmt(r.mean)+' / '+fmt(v.max),'Moyenne pondérée','Weighted mean'),sSummary(fmt(r.weights),'Somme des coefficients','Total weights'),sSummary(r.count,'Notes','Grades')])+note(L('Notes sur un barème commun. Aucun nom ni identifiant requis ; aucune note manquante imputée.','Grades on a common scale. No names or identifiers required; no missing grades imputed.'))},'teachlab-weighted-grades.txt'));
+function trialListAudit(d,expected,conditionCount){
+  const required=['participant','between_group','block','trial','condition'],idx=required.map(k=>d.head.indexOf(k));if(idx.some(i=>i<0)||!d.rows.length||!Number.isInteger(expected)||expected<1||expected>500||!Number.isInteger(conditionCount)||conditionCount<1||conditionCount>120)throw Error(L('Colonnes ou paramètres invalides.','Invalid columns or parameters.'));
+  const subjects=new Map(),blocks=new Map(),trialKeys=new Set();let duplicates=0;
+  for(const row of d.rows){const [p,g,b,t,c]=idx.map(i=>row[i].trim());if(!p||!g||!b||!t||!/^\d+$/.test(c)||Number(c)<1||Number(c)>conditionCount)throw Error(L('Identifiants vides ou condition hors limites.','Blank identifiers or condition outside range.'));
+    if(!subjects.has(p))subjects.set(p,new Set());subjects.get(p).add(g);
+    const key=JSON.stringify([p,b]),trial=JSON.stringify([p,b,t]);if(trialKeys.has(trial))duplicates++;trialKeys.add(trial);
+    if(!blocks.has(key))blocks.set(key,{p,b,counts:Array(conditionCount).fill(0)});blocks.get(key).counts[Number(c)-1]++;
+    if(blocks.size*conditionCount>200000)throw Error(L('Audit trop volumineux.','Audit too large.'));
+  }
+  const issues=[...blocks.values()].flatMap(r=>r.counts.map((n,i)=>({participant:r.p,block:r.b,condition:i+1,count:n,expected})).filter(x=>x.count!==expected));
+  return {participants:subjects.size,blocks:blocks.size,duplicates,groupConflicts:[...subjects].filter(([,groups])=>groups.size>1).map(([p])=>p),issues};
+}
+sExtend('experiment','balancecheck','Audit de la liste d’essais','Trial-list audit',()=>{
+  let result=null;const generated=aOutput.experiment,example='participant,between_group,block,trial,condition\n1,1,1,1,1\n1,1,1,2,2';
+  const draft=aDraft.trialAudit||{raw:example,expected:'1',conditions:'2'};
+  renderA(aFormPanel(L('Contrôler la répartition des essais','Check trial allocation'),[sArea('raw','CSV de la liste d’essais (exemple fictif)','Trial-list CSV (fictional example)',true),sNum('expected','Répétitions attendues par condition et bloc','Expected repetitions per condition and block',1,500,1,'1'),sNum('conditions','Nombre de conditions numérotées 1…K','Number of conditions numbered 1…K',1,120,1,'2')],draft,aSubmit(L('Vérifier','Validate'))+(generated?ab(L('Reprendre la dernière liste générée','Use last generated list'),'generated'):'') )+panel(L('Résultats de l’audit','Audit results'),note(L('Vérifie les blocs présents, les identifiants d’essai répétés au sein d’un bloc, les changements de groupe par participant et les effectifs par condition. Ne détecte pas un participant ou un bloc totalement absent sans référentiel externe.','Checks observed blocks, repeated trial IDs within a block, group changes within participants, and condition counts. Does not detect entirely absent participants or blocks without an external reference.'))+'<div id="trial-audit-result">'+empty()+'</div>'+actions(ab(L('Exporter les anomalies de répartition','Export allocation issues'),'trial-export'))));
+  const el=A().querySelector('#trial-audit-result');
+  function calc(v){aDraft.trialAudit=v;result=null;try{result=trialListAudit(dlParse(v.raw,','),Number(v.expected),Number(v.conditions));el.innerHTML=kv([sSummary(result.participants,'Participants','Participants'),sSummary(result.blocks,'Blocs observés','Observed blocks'),sSummary(result.duplicates,'Essais répétés','Repeated trial IDs'),sSummary(result.issues.length,'Cellules déséquilibrées','Unbalanced cells'),sSummary(result.groupConflicts.length,'Participants avec plusieurs groupes','Participants with multiple groups')])+table([L('Participant','Participant'),L('Bloc','Block'),L('Condition','Condition'),L('Observé','Observed'),L('Attendu','Expected')],result.issues.slice(0,100).map(x=>Object.values(x).map(esc)))+(result.groupConflicts.length?note(L('Groupes multiples : ','Multiple groups: ')+esc(result.groupConflicts.slice(0,50).join(', '))):'')+(result.issues.length>100?note(L('100 anomalies affichées. Export complet disponible.','100 issues displayed. Full export available.')):'')}catch(e){el.innerHTML=note(esc(e.message),'warning')}}
+  plusForm(calc,v=>{aDraft.trialAudit=v;result=null;el.innerHTML=empty()});
+  aEvent('generated',()=>{if(!generated)return;const f=A().querySelector('#adv-form'),raw=csv(generated.heads,generated.rows);if(raw.length>3000000){sToast('Liste trop volumineuse pour cet atelier.','List too large for this workspace.');return}f.elements.raw.value=raw;f.elements.expected.value=aDraft.experiment?.repetitions||'1';f.elements.conditions.value=String(generated.within);calc(formData(f))});
+  aEvent('trial-export',()=>{if(result)csvDownload('experimentlab-balance',['participant','block','condition','observed','expected'],result.issues.map(x=>Object.values(x)));else sToast('Effectuez d’abord l’audit.','Run the audit first.')});
 });

@@ -1,4 +1,4 @@
-const CACHE="phdc-integrated-gant-v0.6.3", PREFIX="phdc-integrated-gant-";
+const CACHE="phdc-integrated-gant-v0.7.1", PREFIX="phdc-integrated-gant-";
 const ASSETS=["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "../commons-bridge.js?v=0.5.3", "../commons-theme.css?v=0.6.3", "./icon-512.svg", "./icon-192.svg"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

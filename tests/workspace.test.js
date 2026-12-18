@@ -55,5 +55,5 @@ console.log('PASS: navigation search FR/EN, agenda ordering, backup allowlist an
 // Source integrity: versioned shell resources must match the service worker.
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 for(const m of html.matchAll(/(?:src|href)="([^"]+\?v=[^"]+)"/g))assert.ok(sw.includes('"./'+m[1]+'"'),m[1]);
-assert.ok(html.includes('id="workspace-search"'));assert.ok(sw.includes('phdc-shell-v0.7.0'));
+assert.ok(html.includes('id="workspace-search"'));assert.ok(sw.includes('phdc-shell-v0.7.1'));
 console.log('PASS: offline shell versioned resources match the HTML.');

@@ -1,0 +1,33 @@
+const vm=require('vm'),fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
+const html=fs.readFileSync(path.join(__dirname,'../integrated/gant/index.html'),'utf8');
+const code=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).find(x=>x.includes('function legacyStarter('));
+const prefix=code.slice(0,code.indexOf('function node('));
+const plain=x=>JSON.parse(JSON.stringify(x));
+function boot(records={}){
+ const storage={getItem:k=>records[k]??null,setItem:(k,v)=>records[k]=v};
+ const ctx=vm.createContext({commonsStorage:storage,document:{getElementById:()=>({})}});vm.runInContext(prefix,ctx);
+ return s=>vm.runInContext(s,ctx);
+}
+const fresh=boot();
+assert.equal(fresh('p.title'),'');assert.equal(fresh('p.tasks.length'),0);
+assert.equal(fresh('check(p)'),true);assert.equal(fresh('template().tasks.length'),0);
+assert.equal(fresh('template(true).tasks.length'),7);
+assert.equal(fresh('undoStack.length'),0);
+const previous=plain(fresh("({title:'Ma thèse',start:'2024-10-01',end:'2027-09-30',scale:'quarter',accent:'#5548bd',tasks:doctoralExample('2024-10-01','fr')})"));
+const run=(plan,extra={},stored=plan)=>boot({'gantthesis-v1':JSON.stringify({lang:'fr',plan:stored}),'gantthesis-library-v2':JSON.stringify({active:'initial',items:{initial:{plan,archived:false,...extra}}})});
+const migration=run(previous);
+assert.equal(migration('p.title'),'');assert.equal(migration('p.tasks.length'),0);assert.equal(migration('undoStack.length'),0);assert.equal(migration('lastSnapshot===JSON.stringify(p)'),true);
+const changed=plain(previous);changed.tasks[0].name='Mon expérience';
+assert.equal(run(changed)('p.tasks[0].name'),'Mon expérience');
+assert.equal(run(previous,{undo:[JSON.stringify(changed)]})('p.tasks.length'),7);
+assert.equal(run(previous,{archived:true})('p.tasks.length'),7);
+assert.equal(run(previous,{},changed)('p.tasks[0].name'),'Mon expérience');
+const english=plain(fresh("({title:'My PhD',start:'2023-10-01',end:'2026-09-30',scale:'quarter',accent:'#6553a2',tasks:doctoralExample('2023-10-01','en')})"));
+assert.equal(run(english)('p.tasks.length'),0);
+assert.equal(run({...previous,tasks:[]})('p.title'),'');
+const multiple=boot({'gantthesis-v1':JSON.stringify({lang:'fr',plan:previous}),'gantthesis-library-v2':JSON.stringify({active:'initial',items:{initial:{plan:previous,archived:false},another:{plan:changed,archived:false}}})});
+assert.equal(multiple('p.tasks.length'),7);assert.equal(multiple('library.items.another.plan.tasks[0].name'),'Mon expérience');
+assert.ok(html.includes("category:p.tasks[0]?.category||'__new__'"));
+assert.ok(html.includes('customLabel.hidden=inputs.category.value'));
+assert.ok(html.includes('function categoryOptions(){return [...new Set(p.tasks.map(a=>a.category).filter(Boolean))]}'));
+console.log('PASS: GantThesis empty starter, optional template, previous-year FR/EN seed migration, first category creation, preservation of modified projects and history.');

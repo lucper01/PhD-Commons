@@ -145,3 +145,8 @@ La sauvegarde complète locale JSON regroupe les enregistrements natifs, les cl�
 Nouveaux ateliers : DataLab (pivot long vers large, sans écrasement des cellules dupliquées), ChronoLab (validation d'une table de codes TTL 8 bits avec 0 réservé au repos), StatCompass (bootstrap percentile reproductible de la moyenne pour observations indépendantes), BiblioLab (doublons potentiels par DOI ou titre normalisé), TeachLab (moyenne pondérée sur barème commun), ExperimentLab (audit des effectifs par condition et bloc, doublons d'essais et changements de groupe). Les calculs et audits ne modifient pas les fichiers sources. Les hypothèses et limites sont affichées.
 
 Tests : six suites Node, dont recherche bilingue, sauvegarde avec annulation des écritures en cas d'erreur, cas négatifs des nouveaux ateliers et cohérence des ressources hors ligne. Personnalisation globale inchangée et dépôts autonomes préservés.
+
+
+## V0.7.1 - GantThesis vierge par défaut
+
+Nouveaux projets sans titre saisi, activité ni catégorie préremplie. La grille temporelle reste disponible (dates et échelle modifiables). Les anciens modèles initiaux identifiables exactement, sans historique de travail, sont remplacés par un projet vide, indépendamment de leur année et de leur langue. Les projets modifiés, importés, archivés et les bibliothèques de plusieurs projets sont conservés. Le modèle doctoral reste une action volontaire.

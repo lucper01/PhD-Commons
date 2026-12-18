@@ -34,5 +34,5 @@ assert.ok(read('integrated/delay/index.html').match(/id="themeBtn"[^>]+data-comm
 assert.ok(gant.includes("localized('Options du diagramme','Chart options')"));
 assert.ok(!gant.includes("p.uiMode=v;render()"));
 assert.ok(read('violent/index.html').match(/id="customize"[^>]+data-commons-global-control hidden inert/));
-assert.ok(sw.includes('phdc-shell-v0.7.0'));
+assert.ok(sw.includes('phdc-shell-v0.7.1'));
 console.log('PASS: centralized visual preferences, currency and chart-specific options retained, cache revision.');
